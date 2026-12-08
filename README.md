@@ -19,7 +19,7 @@ Once a year a lender decides which US listed firms get a one-year loan. Does a m
 
 - Loan terms: margin 3%, loss given default 45%. The classic rule "refuse below 1.81" earns 68 bp per applicant **less** than lending to everyone.
 - The gain of the recommended model has a 95% interval of 11 to 22 bp. The extra profit of the forest is 2.7 bp and not significant (interval -0.6 to 6.4).
-- The largest risk is the reporting lag: if the accounts are one year older, the gain falls to 4 bp (1 to 8) in the test years, to -0.7 bp in 2012 to 2014 and to 1 bp (-0.5 to 2.6) over all years since 2006.
+- The model needs a current stock price. With accounts that are one year older it still earns 16 bp in the test years (10 instead of 14 bp over all years since 2006). If the price is one year old too, 4 bp are left in the test years and 1 bp since 2006.
 
 ## How to run
 
@@ -62,6 +62,7 @@ Where to find the exhibits of the manuscript:
 | Table 4, lending results | 11.2 | `table4_money_test.csv`, `table4_money_intervals_test.csv` |
 | Table 5, two lenders | 11.2 | `table5_two_lenders_test.csv` |
 | Table 6, price of mistakes | 9.3 | `table6_mistakes.csv` |
+| Table 7, age of the information | 9.2 and 11.3 | `table7_timing.csv` |
 | Figures 1 to 4 | 11.1, 10.1, 11.3, 11.4 | `figure1_power_curve`, `figure2_market_leverage`, `figure3_yearly_gain`, `figure4_credit_memo` |
 | Tables A1 to A9, Figures A1 and A2 | 2.5, 3, 5, 10.2, 11 | `tableA1_...` to `tableA9_...`, `figureA1_...`, `figureA2_...` |
 
