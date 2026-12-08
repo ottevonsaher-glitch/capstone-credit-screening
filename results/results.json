@@ -201,13 +201,13 @@
   }
  },
  "fit_seconds": {
-  "Z-score (Altman 1968)": 0.03,
-  "Logit, 5 Altman ratios": 0.04,
-  "Logit, 5 ratios, log leverage": 0.04,
-  "Logit, 10 ratios": 0.07,
-  "Random forest": 10.24,
+  "Z-score (Altman 1968)": 0.04,
+  "Logit, 5 Altman ratios": 0.05,
+  "Logit, 5 ratios, log leverage": 0.05,
+  "Logit, 10 ratios": 0.08,
+  "Random forest": 12.5,
   "Gradient boosting": 0.25,
-  "Logit, market leverage only": 0.03
+  "Logit, market leverage only": 0.02
  },
  "scorecard_tuning_2006_2011": {
   "Z-score (Altman 1968)": {
@@ -739,6 +739,33 @@
    "Mean PD %": 1.024834,
    "Actual rate %": 0.896476,
    "Gain vs lend to everyone (bp)": -2.763109
+  },
+  "Accounts one year older, current stock price: boosting": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.917478,
+   "Failures in riskiest 10%": 0.712329,
+   "Mean PD %": 0.814361,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": 9.910352
+  },
+  "Accounts one year older, current stock price: 5-ratio logit": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.894807,
+   "Failures in riskiest 10%": 0.684932,
+   "Mean PD %": 0.841069,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": 7.884072
+  },
+  "Accounts one year older, current stock price: Z-score": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.832165,
+   "Failures in riskiest 10%": 0.383562,
+   "Mean PD %": 1.01522,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": -3.021
   }
  },
  "mistakes_validation": {
@@ -2098,6 +2125,40 @@
    "high": 2.613874
   }
  },
+ "price_interval_periods": {
+  "2015-2018": {
+   "estimate": 16.149312,
+   "low": 10.270686,
+   "high": 23.006849
+  },
+  "2012-2014": {
+   "estimate": 7.884072,
+   "low": 2.863323,
+   "high": 13.92941
+  },
+  "2006-2018": {
+   "estimate": 10.495461,
+   "low": 7.507223,
+   "high": 13.409318
+  }
+ },
+ "same_firms_interval_periods": {
+  "2015-2018": {
+   "estimate": 16.915521,
+   "low": 11.119183,
+   "high": 23.576586
+  },
+  "2012-2014": {
+   "estimate": 13.815547,
+   "low": 7.44438,
+   "high": 21.481848
+  },
+  "2006-2018": {
+   "estimate": 14.045278,
+   "low": 10.843551,
+   "high": 17.052815
+  }
+ },
  "robustness_final": {
   "5-ratio logit, main design": {
    "Firm-years": 10750,
@@ -2168,6 +2229,33 @@
    "AUC": 0.804714,
    "Failures in riskiest 10%": 0.3,
    "Mean PD %": 1.059146,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": -4.626719
+  },
+  "Accounts one year older, current stock price: boosting": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.934998,
+   "Failures in riskiest 10%": 0.81,
+   "Mean PD %": 1.032628,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": 17.151277
+  },
+  "Accounts one year older, current stock price: 5-ratio logit": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.932515,
+   "Failures in riskiest 10%": 0.82,
+   "Mean PD %": 1.067699,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": 16.149312
+  },
+  "Accounts one year older, current stock price: Z-score": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.807705,
+   "Failures in riskiest 10%": 0.29,
+   "Mean PD %": 1.083584,
    "Actual rate %": 0.982318,
    "Gain vs lend to everyone (bp)": -4.626719
   }
@@ -2448,5 +2536,5 @@
   "scikit_learn": "1.9.1"
  },
  "test_set_opened": true,
- "runtime_seconds": 548
+ "runtime_seconds": 597
 }
