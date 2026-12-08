@@ -19,7 +19,7 @@ Once a year a lender decides which US listed firms get a one-year loan. Does a m
 
 - Loan terms: margin 3%, loss given default 45%. The classic rule "refuse below 1.81" earns 68 bp per applicant **less** than lending to everyone.
 - The gain of the recommended model has a 95% interval of 11 to 22 bp. The extra profit of the forest is 2.7 bp and not significant (interval -0.6 to 6.4).
-- The model needs a current stock price. With accounts that are one year older it still earns 16 bp in the test years (10 instead of 14 bp over all years since 2006). If the price is one year old too, 4 bp are left in the test years and 1 bp since 2006.
+- The model needs a current stock price. With accounts that are one year older it still earns 16 bp in the test years (10.5 instead of 14.0 bp over all years since 2006). If the price is one year old too, 4 bp are left in the test years and 1 bp since 2006.
 
 ## How to run
 
