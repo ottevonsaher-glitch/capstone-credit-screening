@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit screener: Altman Z-score against the five-ratio model</title>
+<style>
+  :root { --navy:#14284b; --ink:#1f2933; --muted:#5b6675; --line:#d5dbe5; --soft:#eef2f8; --blue:#257de0; --orange:#d9571a; --green:#00805f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.4 Calibri, "Segoe UI", Carlito, Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--navy); color:#fff; padding:16px 28px; }
+  header h1 { margin:0; font:700 26px/1.2 Cambria, Caladea, Georgia, serif; }
+  header p { margin:4px 0 0; color:#cadcfc; }
+  main { display:grid; grid-template-columns:minmax(320px,400px) 1fr; gap:28px; padding:20px 28px; max-width:1320px; margin:0 auto; }
+  h2 { font:700 18px/1.2 Cambria, Caladea, Georgia, serif; color:var(--navy); margin:0 0 10px; }
+  .examples { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; }
+  .examples button { font:inherit; text-align:left; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; }
+  .examples button:hover { border-color:var(--blue); }
+  .examples button[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+  button:focus-visible, input:focus-visible { outline:3px solid #8fbcf3; outline-offset:1px; }
+  .field { display:grid; grid-template-columns:1fr 130px; align-items:center; gap:10px; margin-bottom:6px; }
+  .field input { font:inherit; width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; text-align:right; font-variant-numeric:tabular-nums; }
+  .terms { border-top:1px solid var(--line); margin-top:14px; padding-top:14px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .card { background:var(--soft); border-radius:12px; padding:16px 20px; }
+  .card .label { color:var(--muted); }
+  .card .big { font-size:44px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--navy); }
+  .decision { display:inline-block; margin-top:10px; padding:4px 14px; border-radius:999px; color:#fff; font-weight:700; font-size:18px; }
+  .lend { background:var(--green); } .refuse { background:var(--orange); }
+  .note { margin:8px 0 0; color:var(--ink); }
+  .outcome { margin:16px 0 0; padding:10px 16px; border-radius:10px; border:1px solid var(--line); font-weight:700; min-height:44px; }
+  .panel { margin-top:18px; }
+  .scale { position:relative; height:74px; margin:6px 6px 0; }
+  .scale .bar { position:absolute; left:0; right:0; top:26px; height:14px; border-radius:7px; overflow:hidden; display:flex; }
+  .scale .ok { background:#bfe3d8; } .scale .bad { background:#f7cdb8; }
+  .scale .mark { position:absolute; top:20px; width:4px; height:26px; margin-left:-2px; background:var(--navy); border-radius:2px; }
+  .scale .tag { position:absolute; top:-2px; transform:translateX(-50%); white-space:nowrap; font-weight:700; color:var(--navy); }
+  .scale .tick { position:absolute; top:46px; transform:translateX(-50%); color:var(--muted); font-size:14px; white-space:nowrap; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { padding:5px 8px; text-align:left; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:400; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.graph { width:38%; } .axis { position:relative; height:16px; }
+  .axis i { position:absolute; top:0; height:16px; border-radius:3px; } .axis b { position:absolute; left:50%; top:-3px; width:1px; height:22px; background:#9aa4b2; }
+  footer { color:var(--muted); font-size:14px; padding:0 28px 20px; max-width:1320px; margin:0 auto; }
+  .error { color:var(--orange); font-weight:700; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Credit screener: the Z-score of 1968 against a model trained on recent data</h1>
+  <p>Pick an example or type in eight numbers from an annual report. Everything is computed in this page, no internet needed.</p>
+</header>
+<main>
+  <section aria-label="Input">
+    <h2>Four firms from the test years</h2>
+    <div class="examples" id="examples"></div>
+    <h2>Annual report, USD million</h2>
+    <div id="fields"></div>
+    <div class="terms">
+      <div class="field"><label for="margin">Loan margin, %</label><input id="margin" type="number" min="0.1" max="30" step="0.1" value="3"></div>
+      <div class="field"><label for="lgd">Loss given default, %</label><input id="lgd" type="number" min="1" max="100" step="1" value="45"></div>
+    </div>
+  </section>
+  <section aria-label="Result" aria-live="polite">
+    <div class="cards">
+      <div class="card"><div class="label">Altman Z-score (1968)</div><div class="big" id="z">–</div><div class="decision" id="zDecision"></div><p class="note" id="zNote"></p></div>
+      <div class="card"><div class="label">Five-ratio model: probability of failure next year</div><div class="big" id="pd">–</div><div class="decision" id="mDecision"></div><p class="note" id="mNote"></p></div>
+    </div>
+    <div class="outcome" id="outcome"></div>
+    <div class="panel">
+      <h2>Where does the firm stand?</h2>
+      <div class="scale" id="scale"></div>
+    </div>
+    <div class="panel">
+      <h2>Why? Each ratio against the average firm</h2>
+      <table><thead><tr><th>Ratio</th><th class="num">This firm</th><th class="num">Average</th><th class="num">Odds of failure</th><th style="text-align:center">lower risk | higher risk</th></tr></thead><tbody id="why"></tbody></table>
+    </div>
+  </section>
+</main>
+<footer>
+  Otte von Saher, capstone project AI for Finance, MiF AG-1, December 2026. Logistic regression on Altman's five ratios with market leverage in logs, estimated on 50,676 firm-years of US listed non-financial
+  firms, fiscal 2003 to 2018. The forecasts in the manuscript use earlier years only, so their values differ slightly. The dataset misses some bankruptcies, so real probabilities are probably higher.
+  Data: Lombardo et al. (2022), CC BY 4.0. A teaching example, not credit advice.
+</footer>
+<script>
+"use strict";
+const MODEL = {"constant": -5.072094607018769, "ratios": [{"key": "wc_ta", "name": "Working capital / total assets", "b": -1.124527, "low": -0.490392, "high": 0.866906, "mean": 0.251612}, {"key": "re_ta", "name": "Retained earnings / total assets", "b": 0.015116, "low": -12.637189, "high": 1.006097, "mean": -0.616089}, {"key": "ebit_ta", "name": "EBIT / total assets", "b": -2.892662, "low": -0.947629, "high": 0.359242, "mean": 0.010624}, {"key": "log_mve_tl", "name": "Market value / total liabilities", "b": -0.998758, "low": -2.990664, "high": 4.015733, "mean": 0.841752}, {"key": "sales_ta", "name": "Revenue / total assets", "b": 0.162291, "low": 0.008266, "high": 4.028617, "mean": 1.046994}]};
+const EXAMPLES = [{"name": "Clothing retailer, 2015", "outcome": "the firm filed for bankruptcy within a year. The Z-score liked its high sales.", "accounts": {"ca": 227.406, "cl": 175.715, "ta": 354.383, "re": -288.519, "ebit": -125.827, "mv": 20.832, "tl": 390.029, "rev": 1506.867}}, {"name": "Power company, 2016", "outcome": "the firm survived and was still listed in 2018. The Z-score punished its many assets.", "accounts": {"ca": 877.1, "cl": 1162.0, "ta": 13373.8, "re": 2176.6, "ebit": 623.4, "mv": 8626.568, "tl": 9311.8, "rev": 3320.0}}, {"name": "Oil and gas firm, 2015", "outcome": "the firm filed for bankruptcy within a year. Both tools saw it coming.", "accounts": {"ca": 23.229, "cl": 502.923, "ta": 98.973, "re": -1492.001, "ebit": -548.035, "mv": 16.954, "tl": 507.058, "rev": 77.65}}, {"name": "Electronics maker, 2016", "outcome": "the firm filed for bankruptcy within a year. Both tools missed it.", "accounts": {"ca": 9.533, "cl": 3.125, "ta": 11.43, "re": 16.247, "ebit": -1.52, "mv": 6.48, "tl": 3.972, "rev": 19.639}}];
+const FIELDS = [["ca", "Current assets"], ["cl", "Current liabilities"], ["ta", "Total assets"], ["re", "Retained earnings"], ["ebit", "EBIT"], ["mv", "Market value of equity"], ["tl", "Total liabilities"], ["rev", "Revenue"]];
+const el = (id) => document.getElementById(id);
+
+// ---------------------------------------------------------------- the two formulas
+function ratiosOf(f) {
+  return { wc_ta: (f.ca - f.cl) / f.ta, re_ta: f.re / f.ta, ebit_ta: f.ebit / f.ta, mve_tl: f.mv / f.tl, log_mve_tl: Math.log(Math.max(f.mv / f.tl, 1e-6)), sales_ta: f.rev / f.ta };
+}
+function zScore(r) { return 1.2 * r.wc_ta + 1.4 * r.re_ta + 3.3 * r.ebit_ta + 0.6 * r.mve_tl + 0.999 * r.sales_ta; }
+function clamp(x, low, high) { return Math.min(Math.max(x, low), high); }
+function failure(r) {
+  const parts = MODEL.ratios.map((m) => m.b * clamp(r[m.key], m.low, m.high));
+  return 1 / (1 + Math.exp(-(MODEL.constant + parts.reduce((a, b) => a + b, 0))));
+}
+
+// ---------------------------------------------------------------- page
+el("fields").innerHTML = FIELDS.map(([id, name]) => `<div class="field"><label for="${id}">${name}</label><input id="${id}" type="number" step="any"></div>`).join("");
+el("examples").innerHTML = EXAMPLES.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="false">${e.name}</button>`).join("");
+let current = null;
+const pct = (x) => (x < 0.1 ? (100 * x).toFixed(1) : (100 * x).toFixed(0)) + "%";
+const pct2 = (x) => (100 * x).toFixed(2) + "%";
+
+function choose(i) {
+  current = i;
+  FIELDS.forEach(([id]) => { el(id).value = EXAMPLES[i].accounts[id]; });
+  document.querySelectorAll("#examples button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  update();
+}
+function setDecision(node, lend) { node.textContent = lend ? "Lend" : "Refuse"; node.className = "decision " + (lend ? "lend" : "refuse"); }
+
+function update() {
+  const f = Object.fromEntries(FIELDS.map(([id]) => [id, el(id).value === "" ? NaN : Number(el(id).value)]));
+  const s = Number(el("margin").value) / 100, lgd = Number(el("lgd").value) / 100;
+  const valid = Object.values(f).every(Number.isFinite) && f.ta > 0 && f.tl > 0 && f.mv >= 0 && s > 0 && lgd > 0;
+  if (!valid) {
+    ["z", "pd"].forEach((id) => { el(id).textContent = "–"; });
+    ["zDecision", "mDecision"].forEach((id) => { el(id).textContent = ""; el(id).className = ""; });
+    el("zNote").textContent = el("mNote").textContent = ""; el("scale").innerHTML = ""; el("why").innerHTML = "";
+    el("outcome").innerHTML = '<span class="error">Please fill in all fields. Total assets, total liabilities, margin and loss must be above zero.</span>';
+    return;
+  }
+  const r = ratiosOf(f), z = zScore(r), p = failure(r), limit = s / (s + lgd);
+  el("z").textContent = z.toFixed(2).replace("-", "−");
+  setDecision(el("zDecision"), z >= 1.81);
+  el("zNote").textContent = z < 1.81 ? "Below 1.81: distress zone." : z < 2.99 ? "Between 1.81 and 2.99: grey zone." : "Above 2.99: safe zone.";
+  el("pd").textContent = pct(p);
+  setDecision(el("mDecision"), p <= limit);
+  const result = Math.round(1e6 * ((1 - p) * s - p * lgd) / 100) * 100;
+  el("mNote").textContent = `Break-even is ${pct2(limit)}. Expected result on a $1 million loan: ${result < 0 ? "−" : "+"}$${Math.abs(result).toLocaleString("en-US")}. Margin that covers the risk: ${pct2(p / (1 - p) * lgd)}.`;
+  const small = f.ta < 10 ? " Total assets below $10 million: outside the sample of the model." : "";
+  el("outcome").textContent = (current === null ? "Your own numbers." : "What happened: " + EXAMPLES[current].outcome) + small;
+
+  // probability on a log scale from 0.05% to 100%
+  const place = (x) => 100 * (Math.log(clamp(x, 0.0005, 1)) - Math.log(0.0005)) / -Math.log(0.0005);
+  el("scale").innerHTML = `<div class="bar"><div class="ok" style="width:${place(limit)}%"></div><div class="bad" style="flex:1"></div></div>` +
+    `<div class="mark" style="left:${place(p)}%"></div><div class="tag" style="left:${clamp(place(p), 7, 93)}%">this firm ${pct(p)}</div>` +
+    [[0.001, "0.1%"], [0.01, "1%"], [limit, "break-even " + pct2(limit)], [0.3, "30%"], [1, "100%"]].map(([x, t]) => `<div class="tick" style="left:${clamp(place(x), 2, 97)}%">${t}</div>`).join("");
+
+  // effect of every ratio on the odds of failure, compared with the average firm
+  const rows = MODEL.ratios.map((m) => ({ ...m, effect: m.b * (clamp(r[m.key], m.low, m.high) - m.mean), own: m.key === "log_mve_tl" ? r.mve_tl : r[m.key], avg: m.key === "log_mve_tl" ? Math.exp(m.mean) : m.mean }));
+  rows.sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect));
+  const top = Math.max(1, ...rows.map((x) => Math.abs(x.effect)));
+  const num = (x) => x.toFixed(2).replace("-", "−");
+  el("why").innerHTML = rows.map((x) => {
+    const w = 50 * Math.abs(x.effect) / top, bad = x.effect > 0;
+    return `<tr><td>${x.name}</td><td class="num">${num(x.own)}</td><td class="num">${num(x.avg)}</td><td class="num">× ${Math.exp(x.effect).toFixed(2)}</td>` +
+      `<td class="graph"><div class="axis"><b></b><i style="background:${bad ? "var(--orange)" : "var(--blue)"};width:${w}%;left:${bad ? 50 : 50 - w}%"></i></div></td></tr>`;
+  }).join("");
+}
+
+el("examples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(Number(b.dataset.i)); });
+FIELDS.forEach(([id]) => el(id).addEventListener("input", () => { current = null; document.querySelectorAll("#examples button").forEach((b) => b.setAttribute("aria-pressed", "false")); update(); }));
+["margin", "lgd"].forEach((id) => el(id).addEventListener("input", update));
+choose(0);
+</script>
+</body>
+</html>
