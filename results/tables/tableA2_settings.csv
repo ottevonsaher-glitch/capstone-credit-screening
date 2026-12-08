@@ -1,0 +1,7 @@
+model,setting,loss
+Gradient boosting,"depth=1, min leaf=200, trees=200",42.77582262094606
+"Gradient boosting, unconstrained","depth=1, min leaf=200, trees=200",43.04489265588915
+Random forest,"min leaf=60, ratios per split=6",43.150493165219814
+"Logit, 10 ratios",C=0.1,43.5204822707291
+"Logit, 5 ratios, log leverage",C=100,43.596192317794106
+"Logit, 5 Altman ratios",C=100,48.68145166466484

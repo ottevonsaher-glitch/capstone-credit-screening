@@ -1,0 +1,3 @@
+,AUC,Failures in riskiest 10%,Refused %,Failures avoided,Gain vs lend to everyone (bp),Best gain in hindsight (bp)
+"Z-score of 1968, refuse below 1.81",0.8391685573490947,0.4519230769230769,36.07441860465116,91.0,-67.5906976744186,0.0
+"Later formula, refuse below 1.10",0.8232741802627206,0.40384615384615385,35.0046511627907,91.0,-64.3813953488372,0.0

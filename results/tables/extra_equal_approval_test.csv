@@ -1,0 +1,13 @@
+,,Failures in the loan book,Default rate of the book %
+Z-score (Altman 1968),95%,81.0,0.7932621682499266
+Z-score (Altman 1968),90%,57.0,0.5892690995554637
+Z-score (Altman 1968),80%,22.0,0.2558734589439404
+Z-score (Altman 1968),70%,16.0,0.2126528442317916
+"Logit, 5 ratios, log leverage",95%,32.0,0.31338752325923025
+"Logit, 5 ratios, log leverage",90%,13.0,0.13439470691615837
+"Logit, 5 ratios, log leverage",80%,6.0,0.06978367062107467
+"Logit, 5 ratios, log leverage",70%,5.0,0.06645401382243488
+Gradient boosting,95%,33.0,0.3231808833610812
+Gradient boosting,90%,16.0,0.16540887005065646
+Gradient boosting,80%,8.0,0.0930448941614329
+Gradient boosting,70%,5.0,0.06645401382243488

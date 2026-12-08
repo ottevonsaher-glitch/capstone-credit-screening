@@ -1,0 +1,7 @@
+,Before repair,After repair
+Gross profit = revenue - cost of goods sold,55.91876159731578,99.99745812256933
+EBITDA = EBIT + depreciation and amortisation,55.456139904933785,99.99618718385399
+Operating expenses = revenue - EBITDA,56.447472102895205,99.99491624513865
+Current assets do not exceed total assets,85.24185963752828,99.99872906128466
+Current liabilities do not exceed total liabilities,87.09743016191759,99.99745812256933
+Firm-years identical to the authors' clean file,8.686052773290253,100.0

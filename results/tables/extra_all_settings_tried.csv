@@ -1,0 +1,34 @@
+model,setting,loss
+Gradient boosting,"depth=1, min leaf=200, trees=200",42.77582262094606
+Gradient boosting,"depth=1, min leaf=50, trees=200",42.794559152295115
+Gradient boosting,"depth=3, min leaf=50, trees=50",43.1626855170433
+Gradient boosting,"depth=2, min leaf=50, trees=100",43.3356467630386
+Gradient boosting,"depth=3, min leaf=200, trees=50",43.36651648417254
+Gradient boosting,"depth=2, min leaf=200, trees=75",43.5905319169357
+"Gradient boosting, unconstrained","depth=1, min leaf=200, trees=200",43.04489265588915
+"Gradient boosting, unconstrained","depth=1, min leaf=50, trees=200",43.12993181741087
+"Gradient boosting, unconstrained","depth=3, min leaf=200, trees=50",43.298170932166286
+"Gradient boosting, unconstrained","depth=3, min leaf=50, trees=50",43.67294993807305
+"Gradient boosting, unconstrained","depth=2, min leaf=50, trees=50",43.7093990274136
+"Gradient boosting, unconstrained","depth=2, min leaf=200, trees=50",43.854137400301596
+"Logit, 10 ratios",C=0.1,43.5204822707291
+"Logit, 10 ratios",C=1,43.56092377442898
+"Logit, 10 ratios",C=10,43.57263633622168
+"Logit, 10 ratios",C=100,43.57388444805043
+"Logit, 10 ratios",C=0.01,44.619678888265256
+"Logit, 5 Altman ratios",C=100,48.68145166466484
+"Logit, 5 Altman ratios",C=10,48.690035178895386
+"Logit, 5 Altman ratios",C=1,48.772298561681424
+"Logit, 5 Altman ratios",C=0.1,49.208818322556375
+"Logit, 5 Altman ratios",C=0.01,50.597240241261524
+"Logit, 5 ratios, log leverage",C=100,43.596192317794106
+"Logit, 5 ratios, log leverage",C=10,43.5965433991471
+"Logit, 5 ratios, log leverage",C=1,43.600457887348675
+"Logit, 5 ratios, log leverage",C=0.1,43.67246564855355
+"Logit, 5 ratios, log leverage",C=0.01,45.17080675066147
+Random forest,"min leaf=60, ratios per split=6",43.150493165219814
+Random forest,"min leaf=60, ratios per split=3",43.20602283724495
+Random forest,"min leaf=150, ratios per split=3",43.276074182574064
+Random forest,"min leaf=20, ratios per split=6",43.3412494475335
+Random forest,"min leaf=20, ratios per split=3",43.56926995454977
+Random forest,"min leaf=150, ratios per split=6",43.630674926798

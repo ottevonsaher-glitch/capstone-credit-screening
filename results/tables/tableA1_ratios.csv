@@ -1,0 +1,11 @@
+code,definition,meaning,Survives (median),Fails (median)
+wc_ta,Working capital / total assets,liquidity,0.23356067605021466,0.01808934328499395
+re_ta,Retained earnings / total assets,past profitability,0.06338979996395747,-0.6651328107661628
+ebit_ta,EBIT / total assets,operating profit,0.06365699580361704,-0.03714094810757722
+log_mve_tl,Log(market value / total liabilities),market leverage,0.8586106389183525,-1.3231088761551018
+sales_ta,Revenue / total assets,asset turnover,0.9143948528977747,1.2108577213332994
+tl_ta,Total liabilities / total assets,book leverage,0.4746183029554883,0.857291450881623
+ltd_ta,Long-term debt / total assets,long-term debt,0.09990630786448468,0.18924805797255187
+ebitda_tl,EBITDA / total liabilities,debt coverage,0.196513470681458,0.016544211824489174
+ni_ta,Net income / total assets,net profit,0.03200220977034172,-0.18410783366370193
+rel_size,Log assets minus log of the median firm,size,0.005250268936478619,-0.5054972604537618

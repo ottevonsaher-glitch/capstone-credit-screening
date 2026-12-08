@@ -1,0 +1,8 @@
+Step,Firm-years,Firms,Failures
+All firm-years in the file,78682,8971,609
+Drop fiscal years 1999-2002,58600,7301,572
+Drop finance (SIC H) and public administration (J),57141,7083,559
+Drop firms below USD 10 million of assets,50676,6291,480
+  of which 2003-2011: training,31107,5312,302
+  of which 2012-2014: validation,8819,3411,74
+  of which 2015-2018: test,10750,3206,104
