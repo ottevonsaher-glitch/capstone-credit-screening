@@ -1,0 +1,2452 @@
+{
+ "raw_rows": 78682,
+ "raw_firms": 8971,
+ "share_values_without_point": 0.6454024498049815,
+ "n_values_without_point": 914068,
+ "n_without_point_ending_in_zero": 0,
+ "check_rows": 18570,
+ "check_rows_matched": 18570,
+ "repair_table": {
+  "Before repair": {
+   "Gross profit = revenue - cost of goods sold": 0.559188,
+   "EBITDA = EBIT + depreciation and amortisation": 0.554561,
+   "Operating expenses = revenue - EBITDA": 0.564475,
+   "Current assets do not exceed total assets": 0.852419,
+   "Current liabilities do not exceed total liabilities": 0.870974,
+   "Firm-years identical to the authors' clean file": 0.086861
+  },
+  "After repair": {
+   "Gross profit = revenue - cost of goods sold": 0.999975,
+   "EBITDA = EBIT + depreciation and amortisation": 0.999962,
+   "Operating expenses = revenue - EBITDA": 0.999949,
+   "Current assets do not exceed total assets": 0.999987,
+   "Current liabilities do not exceed total liabilities": 0.999975,
+   "Firm-years identical to the authors' clean file": 1.0
+  }
+ },
+ "rows_marked_failed": 5220,
+ "true_failures": 609,
+ "check_failed_firms": 502,
+ "check_failed_firms_agree": 502,
+ "share_firms_exit_without_failure": 0.6325939137219931,
+ "failures_per_year": {
+  "1999": 3,
+  "2000": 7,
+  "2001": 10,
+  "2002": 17,
+  "2003": 29,
+  "2004": 46,
+  "2005": 40,
+  "2006": 51,
+  "2007": 59,
+  "2008": 58,
+  "2009": 23,
+  "2010": 35,
+  "2011": 25,
+  "2012": 26,
+  "2013": 28,
+  "2014": 33,
+  "2015": 33,
+  "2016": 29,
+  "2017": 21,
+  "2018": 36
+ },
+ "sample_table": {
+  "All firm-years in the file": {
+   "Firm-years": 78682,
+   "Firms": 8971,
+   "Failures": 609
+  },
+  "Drop fiscal years 1999-2002": {
+   "Firm-years": 58600,
+   "Firms": 7301,
+   "Failures": 572
+  },
+  "Drop finance (SIC H) and public administration (J)": {
+   "Firm-years": 57141,
+   "Firms": 7083,
+   "Failures": 559
+  },
+  "Drop firms below USD 10 million of assets": {
+   "Firm-years": 50676,
+   "Firms": 6291,
+   "Failures": 480
+  },
+  "  of which 2003-2011: training": {
+   "Firm-years": 31107,
+   "Firms": 5312,
+   "Failures": 302
+  },
+  "  of which 2012-2014: validation": {
+   "Firm-years": 8819,
+   "Firms": 3411,
+   "Failures": 74
+  },
+  "  of which 2015-2018: test": {
+   "Firm-years": 10750,
+   "Firms": 3206,
+   "Failures": 104
+  }
+ },
+ "tuning": {
+  "Gradient boosting": {
+   "setting": "depth=1, min leaf=200, trees=200",
+   "loss": 42.775823
+  },
+  "Gradient boosting, unconstrained": {
+   "setting": "depth=1, min leaf=200, trees=200",
+   "loss": 43.044893
+  },
+  "Logit, 10 ratios": {
+   "setting": "C=0.1",
+   "loss": 43.520482
+  },
+  "Logit, 5 Altman ratios": {
+   "setting": "C=100",
+   "loss": 48.681452
+  },
+  "Logit, 5 ratios, log leverage": {
+   "setting": "C=100",
+   "loss": 43.596192
+  },
+  "Random forest": {
+   "setting": "min leaf=60, ratios per split=6",
+   "loss": 43.150493
+  }
+ },
+ "extra_ratios": {
+  "(ten ratios only)": {
+   "Logit": 43.520482,
+   "Boosting": 42.775823,
+   "Logit, change %": 0.0,
+   "Boosting, change %": 0.0
+  },
+  "Current ratio": {
+   "Logit": 43.57163,
+   "Boosting": 42.636073,
+   "Logit, change %": 0.117527,
+   "Boosting, change %": -0.326702
+  },
+  "Net income / market value of the firm": {
+   "Logit": 43.494596,
+   "Boosting": 42.965615,
+   "Logit, change %": -0.05948,
+   "Boosting, change %": 0.44369
+  },
+  "Market value against the median firm": {
+   "Logit": 43.078824,
+   "Boosting": 42.43323,
+   "Logit, change %": -1.014828,
+   "Boosting, change %": -0.800902
+  },
+  "Short-term share of liabilities": {
+   "Logit": 43.525209,
+   "Boosting": 42.760138,
+   "Logit, change %": 0.010861,
+   "Boosting, change %": -0.036667
+  },
+  "Inventory / total assets": {
+   "Logit": 43.189741,
+   "Boosting": 42.488428,
+   "Logit, change %": -0.759968,
+   "Boosting, change %": -0.671862
+  },
+  "Receivables / total assets": {
+   "Logit": 43.393165,
+   "Boosting": 42.8086,
+   "Logit, change %": -0.292545,
+   "Boosting, change %": 0.076627
+  },
+  "Gross margin": {
+   "Logit": 43.757541,
+   "Boosting": 43.035716,
+   "Logit, change %": 0.544707,
+   "Boosting, change %": 0.607572
+  },
+  "Depreciation / total assets": {
+   "Logit": 43.626217,
+   "Boosting": 42.844904,
+   "Logit, change %": 0.242953,
+   "Boosting, change %": 0.161496
+  },
+  "Change in revenue": {
+   "Logit": 43.95724,
+   "Boosting": 43.327709,
+   "Logit, change %": 1.003569,
+   "Boosting, change %": 1.290183
+  },
+  "Change in total assets": {
+   "Logit": 43.556264,
+   "Boosting": 42.802328,
+   "Logit, change %": 0.082218,
+   "Boosting, change %": 0.061963
+  },
+  "Change in market value": {
+   "Logit": 43.471271,
+   "Boosting": 42.829572,
+   "Logit, change %": -0.113076,
+   "Boosting, change %": 0.125653
+  },
+  "Change in liabilities / assets": {
+   "Logit": 43.466527,
+   "Boosting": 42.687382,
+   "Logit, change %": -0.123977,
+   "Boosting, change %": -0.206753
+  },
+  "Change in net income / assets": {
+   "Logit": 43.60402,
+   "Boosting": 42.689701,
+   "Logit, change %": 0.19195,
+   "Boosting, change %": -0.201333
+  }
+ },
+ "fit_seconds": {
+  "Z-score (Altman 1968)": 0.03,
+  "Logit, 5 Altman ratios": 0.04,
+  "Logit, 5 ratios, log leverage": 0.04,
+  "Logit, 10 ratios": 0.07,
+  "Random forest": 10.24,
+  "Gradient boosting": 0.25,
+  "Logit, market leverage only": 0.03
+ },
+ "scorecard_tuning_2006_2011": {
+  "Z-score (Altman 1968)": {
+   "AUC": 0.80991,
+   "Avg precision": 0.043164,
+   "Failures in riskiest 10%": 0.432692,
+   "Log-loss x1000": 53.676509,
+   "ECE (pp)": 0.467975,
+   "Mean PD %": 1.041013,
+   "Actual rate %": 1.042763
+  },
+  "Logit, 5 Altman ratios": {
+   "AUC": 0.856388,
+   "Avg precision": 0.07481,
+   "Failures in riskiest 10%": 0.548077,
+   "Log-loss x1000": 48.681452,
+   "ECE (pp)": 0.339961,
+   "Mean PD %": 1.037928,
+   "Actual rate %": 1.042763
+  },
+  "Logit, 5 ratios, log leverage": {
+   "AUC": 0.897834,
+   "Avg precision": 0.128837,
+   "Failures in riskiest 10%": 0.75,
+   "Log-loss x1000": 43.596192,
+   "ECE (pp)": 0.249191,
+   "Mean PD %": 1.141776,
+   "Actual rate %": 1.042763
+  },
+  "Logit, 10 ratios": {
+   "AUC": 0.899264,
+   "Avg precision": 0.12849,
+   "Failures in riskiest 10%": 0.754808,
+   "Log-loss x1000": 43.520482,
+   "ECE (pp)": 0.238034,
+   "Mean PD %": 1.162374,
+   "Actual rate %": 1.042763
+  },
+  "Random forest": {
+   "AUC": 0.890794,
+   "Avg precision": 0.13136,
+   "Failures in riskiest 10%": 0.730769,
+   "Log-loss x1000": 43.150493,
+   "ECE (pp)": 0.151532,
+   "Mean PD %": 1.140457,
+   "Actual rate %": 1.042763
+  },
+  "Gradient boosting": {
+   "AUC": 0.903866,
+   "Avg precision": 0.129892,
+   "Failures in riskiest 10%": 0.735577,
+   "Log-loss x1000": 42.775823,
+   "ECE (pp)": 0.159702,
+   "Mean PD %": 1.090118,
+   "Actual rate %": 1.042763
+  },
+  "Logit, market leverage only": {
+   "AUC": 0.850312,
+   "Avg precision": 0.102909,
+   "Failures in riskiest 10%": 0.653846,
+   "Log-loss x1000": 46.550123,
+   "ECE (pp)": 0.203715,
+   "Mean PD %": 1.108108,
+   "Actual rate %": 1.042763
+  },
+  "No model (same PD for all)": {
+   "AUC": 0.5,
+   "Avg precision": 0.010428,
+   "Failures in riskiest 10%": 0.1,
+   "Log-loss x1000": 58.16474,
+   "ECE (pp)": 0.316594,
+   "Mean PD %": 0.979357,
+   "Actual rate %": 1.042763
+  }
+ },
+ "scorecard_validation_2012_2014": {
+  "Z-score (Altman 1968)": {
+   "AUC": 0.868187,
+   "Avg precision": 0.037412,
+   "Failures in riskiest 10%": 0.540541,
+   "Log-loss x1000": 44.627492,
+   "ECE (pp)": 0.565157,
+   "Mean PD %": 0.990478,
+   "Actual rate %": 0.839097
+  },
+  "Logit, 5 Altman ratios": {
+   "AUC": 0.894196,
+   "Avg precision": 0.095337,
+   "Failures in riskiest 10%": 0.689189,
+   "Log-loss x1000": 39.706442,
+   "ECE (pp)": 0.402373,
+   "Mean PD %": 0.917678,
+   "Actual rate %": 0.839097
+  },
+  "Logit, 5 ratios, log leverage": {
+   "AUC": 0.928844,
+   "Avg precision": 0.131138,
+   "Failures in riskiest 10%": 0.837838,
+   "Log-loss x1000": 34.725657,
+   "ECE (pp)": 0.226109,
+   "Mean PD %": 0.853341,
+   "Actual rate %": 0.839097
+  },
+  "Logit, 10 ratios": {
+   "AUC": 0.937368,
+   "Avg precision": 0.134732,
+   "Failures in riskiest 10%": 0.837838,
+   "Log-loss x1000": 34.532204,
+   "ECE (pp)": 0.227709,
+   "Mean PD %": 0.84749,
+   "Actual rate %": 0.839097
+  },
+  "Random forest": {
+   "AUC": 0.947817,
+   "Avg precision": 0.189041,
+   "Failures in riskiest 10%": 0.824324,
+   "Log-loss x1000": 32.035534,
+   "ECE (pp)": 0.197999,
+   "Mean PD %": 0.838478,
+   "Actual rate %": 0.839097
+  },
+  "Gradient boosting": {
+   "AUC": 0.943696,
+   "Avg precision": 0.149835,
+   "Failures in riskiest 10%": 0.864865,
+   "Log-loss x1000": 33.308887,
+   "ECE (pp)": 0.304588,
+   "Mean PD %": 0.789993,
+   "Actual rate %": 0.839097
+  },
+  "Logit, market leverage only": {
+   "AUC": 0.863521,
+   "Avg precision": 0.090926,
+   "Failures in riskiest 10%": 0.662162,
+   "Log-loss x1000": 38.280012,
+   "ECE (pp)": 0.212861,
+   "Mean PD %": 0.849779,
+   "Actual rate %": 0.839097
+  },
+  "No model (same PD for all)": {
+   "AUC": 0.5,
+   "Avg precision": 0.008391,
+   "Failures in riskiest 10%": 0.1,
+   "Log-loss x1000": 48.553732,
+   "ECE (pp)": 0.352412,
+   "Mean PD %": 0.95466,
+   "Actual rate %": 0.839097
+  }
+ },
+ "leakage_test_2008_Logit, 5 ratios, log leverage": 0.0,
+ "leakage_test_2008_Gradient boosting": 0.0,
+ "leakage_test_2010_Logit, 5 ratios, log leverage": 0.0,
+ "leakage_test_2010_Gradient boosting": 0.0,
+ "leakage_test_2013_Logit, 5 ratios, log leverage": 0.0,
+ "leakage_test_2013_Gradient boosting": 0.0,
+ "gaps_2006_2014": {
+  "AUC: 5-ratio logit minus Z-score": {
+   "estimate": 0.081687,
+   "low": 0.064455,
+   "high": 0.100935
+  },
+  "AUC: boosting minus Z-score": {
+   "estimate": 0.090275,
+   "low": 0.072134,
+   "high": 0.110643
+  },
+  "AUC: boosting minus 5-ratio logit": {
+   "estimate": 0.008588,
+   "low": 0.001148,
+   "high": 0.017056
+  },
+  "Capture: 5-ratio logit minus Z-score": {
+   "estimate": 0.312057,
+   "low": 0.244062,
+   "high": 0.383403
+  },
+  "Capture: boosting minus Z-score": {
+   "estimate": 0.308511,
+   "low": 0.243122,
+   "high": 0.383216
+  },
+  "Capture: boosting minus 5-ratio logit": {
+   "estimate": -0.003546,
+   "low": -0.035714,
+   "high": 0.036147
+  },
+  "Log-loss x1000: boosting minus 5-ratio logit": {
+   "estimate": -1.003213,
+   "low": -1.745615,
+   "high": -0.281977
+  }
+ },
+ "money_validation": {
+  "Lend to everyone": {
+   "Approved %": 100.0,
+   "Failures avoided": 0.0,
+   "of": 74.0,
+   "Net return (bp)": 259.723325,
+   "Gain vs lend to everyone (bp)": 0.0,
+   "% of best possible gain": 0.0,
+   "Worst year (bp)": 254.65587
+  },
+  "Z-score, refuse below 1.81": {
+   "Approved %": 69.021431,
+   "Failures avoided": 67.0,
+   "of": 74.0,
+   "Net return (bp)": 203.254337,
+   "Gain vs lend to everyone (bp)": -56.468987,
+   "% of best possible gain": -149.54955,
+   "Worst year (bp)": 201.805177
+  },
+  "Z-score, translated to PD": {
+   "Approved %": 98.242431,
+   "Failures avoided": 4.0,
+   "of": 74.0,
+   "Net return (bp)": 256.627736,
+   "Gain vs lend to everyone (bp)": -3.095589,
+   "% of best possible gain": -8.198198,
+   "Worst year (bp)": 248.481781
+  },
+  "Logit, 5 Altman ratios": {
+   "Approved %": 98.480553,
+   "Failures avoided": 14.0,
+   "of": 74.0,
+   "Net return (bp)": 262.784896,
+   "Gain vs lend to everyone (bp)": 3.061572,
+   "% of best possible gain": 8.108108,
+   "Worst year (bp)": 256.275304
+  },
+  "Logit, 5 ratios, log leverage": {
+   "Approved %": 97.664134,
+   "Failures avoided": 35.0,
+   "of": 74.0,
+   "Net return (bp)": 271.765506,
+   "Gain vs lend to everyone (bp)": 12.042182,
+   "% of best possible gain": 31.891892,
+   "Worst year (bp)": 264.439877
+  },
+  "Logit, 10 ratios": {
+   "Approved %": 97.754847,
+   "Failures avoided": 35.0,
+   "of": 74.0,
+   "Net return (bp)": 272.037646,
+   "Gain vs lend to everyone (bp)": 12.314321,
+   "% of best possible gain": 32.612613,
+   "Worst year (bp)": 265.991903
+  },
+  "Random forest": {
+   "Approved %": 97.085837,
+   "Failures avoided": 40.0,
+   "of": 74.0,
+   "Net return (bp)": 272.752013,
+   "Gain vs lend to everyone (bp)": 13.028688,
+   "% of best possible gain": 34.504505,
+   "Worst year (bp)": 264.979757
+  },
+  "Gradient boosting": {
+   "Approved %": 97.72083,
+   "Failures avoided": 37.0,
+   "of": 74.0,
+   "Net return (bp)": 273.024152,
+   "Gain vs lend to everyone (bp)": 13.300828,
+   "% of best possible gain": 35.225225,
+   "Worst year (bp)": 265.587045
+  },
+  "Logit, market leverage only": {
+   "Approved %": 97.788865,
+   "Failures avoided": 28.0,
+   "of": 74.0,
+   "Net return (bp)": 268.329743,
+   "Gain vs lend to everyone (bp)": 8.606418,
+   "% of best possible gain": 22.792793,
+   "Worst year (bp)": 261.973279
+  },
+  "Perfect foresight": {
+   "Approved %": 99.160903,
+   "Failures avoided": 74.0,
+   "of": 74.0,
+   "Net return (bp)": 297.482708,
+   "Gain vs lend to everyone (bp)": 37.759383,
+   "% of best possible gain": 100.0,
+   "Worst year (bp)": 297.165992
+  }
+ },
+ "complexity_validation": {
+  "AUC: five ratios minus one ratio": {
+   "estimate": 0.065323,
+   "low": 0.036415,
+   "high": 0.096615
+  },
+  "Failures in riskiest 10%: five ratios minus one ratio": {
+   "estimate": 0.175676,
+   "low": 0.081918,
+   "high": 0.269841
+  },
+  "Log-loss x1000: five ratios minus one ratio": {
+   "estimate": -3.554354,
+   "low": -5.642187,
+   "high": -1.744427
+  },
+  "Profit (bp): five ratios minus one ratio": {
+   "estimate": 3.435764,
+   "low": -0.649615,
+   "high": 7.624649
+  },
+  "AUC: forest minus 5-ratio logit": {
+   "estimate": 0.018973,
+   "low": 0.000685,
+   "high": 0.042557
+  },
+  "Failures in riskiest 10%: forest minus 5-ratio logit": {
+   "estimate": -0.013514,
+   "low": -0.1,
+   "high": 0.08
+  },
+  "Log-loss x1000: forest minus 5-ratio logit": {
+   "estimate": -2.690124,
+   "low": -4.163484,
+   "high": -1.147735
+  },
+  "Profit (bp): forest minus 5-ratio logit": {
+   "estimate": 0.986506,
+   "low": -2.560886,
+   "high": 4.888614
+  },
+  "AUC: boosting minus 5-ratio logit": {
+   "estimate": 0.014852,
+   "low": 0.002537,
+   "high": 0.031291
+  },
+  "Failures in riskiest 10%: boosting minus 5-ratio logit": {
+   "estimate": 0.027027,
+   "low": -0.044793,
+   "high": 0.088235
+  },
+  "Log-loss x1000: boosting minus 5-ratio logit": {
+   "estimate": -1.41677,
+   "low": -2.669567,
+   "high": -0.100994
+  },
+  "Profit (bp): boosting minus 5-ratio logit": {
+   "estimate": 1.258646,
+   "low": -3.024894,
+   "high": 5.377217
+  }
+ },
+ "money_gaps_validation": {
+  "5-ratio logit minus lend to everyone": {
+   "estimate": 12.042182,
+   "low": 5.830817,
+   "high": 18.282626
+  },
+  "5-ratio logit minus Z-score turned into a PD": {
+   "estimate": 15.137771,
+   "low": 9.148458,
+   "high": 21.431611
+  },
+  "5-ratio logit minus Z-score rule (1.81)": {
+   "estimate": 68.511169,
+   "low": 60.953775,
+   "high": 75.087382
+  },
+  "Forest minus lend to everyone": {
+   "estimate": 13.028688,
+   "low": 6.677815,
+   "high": 19.934691
+  },
+  "Forest minus Z-score turned into a PD": {
+   "estimate": 16.124277,
+   "low": 9.792097,
+   "high": 22.984655
+  },
+  "Forest minus Z-score rule (1.81)": {
+   "estimate": 69.497675,
+   "low": 62.317422,
+   "high": 76.15507
+  },
+  "Boosting minus lend to everyone": {
+   "estimate": 13.300828,
+   "low": 7.309096,
+   "high": 19.801581
+  },
+  "Boosting minus Z-score turned into a PD": {
+   "estimate": 16.396417,
+   "low": 10.169784,
+   "high": 22.932602
+  },
+  "Boosting minus Z-score rule (1.81)": {
+   "estimate": 69.769815,
+   "low": 62.414979,
+   "high": 76.828463
+  }
+ },
+ "recommended": "Logit, 5 ratios, log leverage",
+ "yearly_returns_2006_2014": {
+  "2006": {
+   "Lend to everyone": 242.904564,
+   "Z-score, refuse below 1.81": 193.941909,
+   "Logit, 5 ratios, log leverage": 247.966805,
+   "Gradient boosting": 253.692946,
+   "Failure rate %": 1.189488
+  },
+  "2007": {
+   "Lend to everyone": 232.260796,
+   "Z-score, refuse below 1.81": 197.290432,
+   "Logit, 5 ratios, log leverage": 248.094835,
+   "Gradient boosting": 248.179509,
+   "Failure rate %": 1.411233
+  },
+  "2008": {
+   "Lend to everyone": 230.496454,
+   "Z-score, refuse below 1.81": 182.535461,
+   "Logit, 5 ratios, log leverage": 258.510638,
+   "Gradient boosting": 253.634752,
+   "Failure rate %": 1.447991
+  },
+  "2009": {
+   "Lend to everyone": 270.461538,
+   "Z-score, refuse below 1.81": 193.476923,
+   "Logit, 5 ratios, log leverage": 276.184615,
+   "Gradient boosting": 275.169231,
+   "Failure rate %": 0.615385
+  },
+  "2010": {
+   "Lend to everyone": 264.784689,
+   "Z-score, refuse below 1.81": 208.803828,
+   "Logit, 5 ratios, log leverage": 268.516746,
+   "Gradient boosting": 269.856459,
+   "Failure rate %": 0.733652
+  },
+  "2011": {
+   "Lend to everyone": 263.443709,
+   "Z-score, refuse below 1.81": 202.350993,
+   "Logit, 5 ratios, log leverage": 272.086093,
+   "Gradient boosting": 276.258278,
+   "Failure rate %": 0.761589
+  },
+  "2012": {
+   "Lend to everyone": 264.032698,
+   "Z-score, refuse below 1.81": 201.805177,
+   "Logit, 5 ratios, log leverage": 283.957766,
+   "Gradient boosting": 281.607629,
+   "Failure rate %": 0.749319
+  },
+  "2013": {
+   "Lend to everyone": 260.53443,
+   "Z-score, refuse below 1.81": 205.960946,
+   "Logit, 5 ratios, log leverage": 264.439877,
+   "Gradient boosting": 271.942446,
+   "Failure rate %": 0.822199
+  },
+  "2014": {
+   "Lend to everyone": 254.65587,
+   "Z-score, refuse below 1.81": 202.024291,
+   "Logit, 5 ratios, log leverage": 266.902834,
+   "Gradient boosting": 265.587045,
+   "Failure rate %": 0.944669
+  }
+ },
+ "robustness_validation": {
+  "5-ratio logit, main design": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.928844,
+   "Failures in riskiest 10%": 0.837838,
+   "Mean PD %": 0.853341,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 12.042182
+  },
+  "Boosting, main design": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.943696,
+   "Failures in riskiest 10%": 0.864865,
+   "Mean PD %": 0.789993,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 13.300828
+  },
+  "Boosting without monotonic constraints": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.944038,
+   "Failures in riskiest 10%": 0.864865,
+   "Mean PD %": 0.795297,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 12.756548
+  },
+  "Boosting trained from 1999 instead of 2003": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.940109,
+   "Failures in riskiest 10%": 0.878378,
+   "Mean PD %": 0.506983,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 6.70144
+  },
+  "Boosting on all firms, with finance and tiny firms": {
+   "Firm-years": 10473,
+   "Failures": 87,
+   "AUC": 0.925514,
+   "Failures in riskiest 10%": 0.758621,
+   "Mean PD %": 0.891072,
+   "Actual rate %": 0.830708,
+   "Gain vs lend to everyone (bp)": 9.051848
+  },
+  "Accounts one year older: boosting": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.883606,
+   "Failures in riskiest 10%": 0.616438,
+   "Mean PD %": 0.861734,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": -0.552622
+  },
+  "Accounts one year older: 5-ratio logit": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.851096,
+   "Failures in riskiest 10%": 0.589041,
+   "Mean PD %": 0.90397,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": -0.699988
+  },
+  "Accounts one year older: Z-score": {
+   "Firm-years": 8143,
+   "Failures": 73,
+   "AUC": 0.79753,
+   "Failures in riskiest 10%": 0.369863,
+   "Mean PD %": 1.024834,
+   "Actual rate %": 0.896476,
+   "Gain vs lend to everyone (bp)": -2.763109
+  }
+ },
+ "mistakes_validation": {
+  "No mistake (main design)": {
+   "AUC, logit": 0.928844,
+   "Mean PD %, logit": 0.853341,
+   "Refused %, logit": 2.335866,
+   "Failures avoided, logit": 35,
+   "Gain (bp), logit": 12.042182,
+   "AUC, boosting": 0.943696,
+   "Mean PD %, boosting": 0.789993,
+   "Refused %, boosting": 2.27917,
+   "Failures avoided, boosting": 37,
+   "Gain (bp), boosting": 13.300828,
+   "Actual rate %": 0.839097,
+   "Failures": 74
+  },
+  "Decimal points not repaired": {
+   "AUC, logit": 0.770094,
+   "Mean PD %, logit": 0.915704,
+   "Refused %, logit": 0.351514,
+   "Failures avoided, logit": 3,
+   "Gain (bp), logit": 0.578297,
+   "AUC, boosting": 0.923908,
+   "Mean PD %, boosting": 0.888477,
+   "Refused %, boosting": 1.916317,
+   "Failures avoided, boosting": 23,
+   "Gain (bp), boosting": 6.769475,
+   "Actual rate %": 0.839097,
+   "Failures": 74
+  },
+  "Label used as given in the file": {
+   "AUC, logit": 0.940881,
+   "Mean PD %, logit": 7.666813,
+   "Refused %, logit": 49.8696,
+   "Failures avoided, logit": 74,
+   "Gain (bp), logit": -109.332124,
+   "AUC, boosting": 0.921634,
+   "Mean PD %, boosting": 7.723228,
+   "Refused %, boosting": 43.338247,
+   "Failures avoided, boosting": 71,
+   "Gain (bp), boosting": -91.370904,
+   "Actual rate %": 0.839097,
+   "Failures": 74
+  },
+  "Fiscal years 1999-2002 kept in training": {
+   "AUC, logit": 0.926562,
+   "Mean PD %, logit": 0.52626,
+   "Refused %, logit": 0.827758,
+   "Failures avoided, logit": 12,
+   "Gain (bp), logit": 4.048078,
+   "AUC, boosting": 0.940109,
+   "Mean PD %, boosting": 0.506983,
+   "Refused %, boosting": 1.031863,
+   "Failures avoided, boosting": 18,
+   "Gain (bp), boosting": 6.70144,
+   "Actual rate %": 0.839097,
+   "Failures": 74
+  },
+  "Failures given a higher weight": {
+   "AUC, logit": 0.938801,
+   "Mean PD %, logit": 25.788109,
+   "Refused %, logit": 80.054428,
+   "Failures avoided, logit": 74,
+   "Gain (bp), logit": -199.886608,
+   "AUC, boosting": 0.941095,
+   "Mean PD %, boosting": 23.169854,
+   "Refused %, boosting": 86.959973,
+   "Failures avoided, boosting": 73,
+   "Gain (bp), boosting": -221.147522,
+   "Actual rate %": 0.839097,
+   "Failures": 74
+  }
+ },
+ "private_firms_validation": {
+  "5-ratio logit with market value": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.928844,
+   "Failures in riskiest 10%": 0.837838,
+   "Mean PD %": 0.853341,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 12.042182
+  },
+  "5-ratio logit with book values only": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.881246,
+   "Failures in riskiest 10%": 0.662162,
+   "Mean PD %": 0.960052,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": 5.306724
+  },
+  "Z-score (needs market value)": {
+   "Firm-years": 8819,
+   "Failures": 74,
+   "AUC": 0.866639,
+   "Failures in riskiest 10%": 0.540541,
+   "Mean PD %": 0.990478,
+   "Actual rate %": 0.839097,
+   "Gain vs lend to everyone (bp)": -3.095589
+  }
+ },
+ "leverage_groups_2006_2014": {
+  "x": [
+   0.122067,
+   0.328284,
+   0.513022,
+   0.678657,
+   0.855605,
+   1.047928,
+   1.260491,
+   1.502132,
+   1.775773,
+   2.086909,
+   2.430597,
+   2.844644,
+   3.345528,
+   4.013109,
+   4.871059,
+   6.072306,
+   7.704271,
+   10.37472,
+   15.456355,
+   31.728863
+  ],
+  "observed": [
+   0.099375,
+   0.023644,
+   0.015299,
+   0.012509,
+   0.006954,
+   0.006259,
+   0.003477,
+   0.00278,
+   0.003477,
+   0.004172,
+   0.004868,
+   0.002085,
+   0.001391,
+   0.002086,
+   0.0,
+   0.00139,
+   0.001391,
+   0.001391,
+   0.002782,
+   0.000695
+  ],
+  "raw": [
+   0.031722,
+   0.022653,
+   0.017061,
+   0.015135,
+   0.014863,
+   0.012833,
+   0.011553,
+   0.011089,
+   0.010513,
+   0.009541,
+   0.008692,
+   0.007437,
+   0.006783,
+   0.006126,
+   0.005039,
+   0.004081,
+   0.00264,
+   0.001514,
+   0.000803,
+   0.000129
+  ],
+  "log": [
+   0.089297,
+   0.029373,
+   0.016933,
+   0.012588,
+   0.010616,
+   0.008385,
+   0.006955,
+   0.005961,
+   0.005209,
+   0.004604,
+   0.004022,
+   0.003276,
+   0.002944,
+   0.002613,
+   0.002268,
+   0.001858,
+   0.001389,
+   0.001056,
+   0.000838,
+   0.000449
+  ],
+  "boost": [
+   0.087401,
+   0.028888,
+   0.016058,
+   0.010307,
+   0.008164,
+   0.006752,
+   0.00478,
+   0.004044,
+   0.004055,
+   0.004041,
+   0.003619,
+   0.003211,
+   0.002284,
+   0.002536,
+   0.002486,
+   0.002442,
+   0.002221,
+   0.002209,
+   0.002171,
+   0.001916
+  ]
+ },
+ "coefficients": {
+  "Working capital / total assets": {
+   "Altman's 1968 weight (higher = safer)": 1.2,
+   "Logit coefficient": -0.290919,
+   "Low": -0.415658,
+   "High": -0.167617
+  },
+  "Retained earnings / total assets": {
+   "Altman's 1968 weight (higher = safer)": 1.4,
+   "Logit coefficient": 0.031487,
+   "Low": -0.066448,
+   "High": 0.132485
+  },
+  "EBIT / total assets": {
+   "Altman's 1968 weight (higher = safer)": 3.3,
+   "Logit coefficient": -0.596695,
+   "Low": -0.703038,
+   "High": -0.492862
+  },
+  "Log(market value / total liabilities)": {
+   "Altman's 1968 weight (higher = safer)": 0.6,
+   "Logit coefficient": -1.353645,
+   "Low": -1.460585,
+   "High": -1.249628
+  },
+  "Revenue / total assets": {
+   "Altman's 1968 weight (higher = safer)": 0.999,
+   "Logit coefficient": 0.127173,
+   "Low": 0.043452,
+   "High": 0.199366
+  }
+ },
+ "importance": {
+  "Working capital / total assets": {
+   "Impurity importance (forest)": 0.153715,
+   "Fall in AUC when shuffled (boosting)": 0.010149,
+   "Rank, impurity": 2,
+   "Rank, shuffled": 4
+  },
+  "Retained earnings / total assets": {
+   "Impurity importance (forest)": 0.02421,
+   "Fall in AUC when shuffled (boosting)": 0.000285,
+   "Rank, impurity": 10,
+   "Rank, shuffled": 7
+  },
+  "EBIT / total assets": {
+   "Impurity importance (forest)": 0.048248,
+   "Fall in AUC when shuffled (boosting)": 0.006638,
+   "Rank, impurity": 6,
+   "Rank, shuffled": 5
+  },
+  "Log(market value / total liabilities)": {
+   "Impurity importance (forest)": 0.41987,
+   "Fall in AUC when shuffled (boosting)": 0.111599,
+   "Rank, impurity": 1,
+   "Rank, shuffled": 1
+  },
+  "Revenue / total assets": {
+   "Impurity importance (forest)": 0.046727,
+   "Fall in AUC when shuffled (boosting)": -0.001481,
+   "Rank, impurity": 7,
+   "Rank, shuffled": 11
+  },
+  "Total liabilities / total assets": {
+   "Impurity importance (forest)": 0.073159,
+   "Fall in AUC when shuffled (boosting)": -0.000777,
+   "Rank, impurity": 4,
+   "Rank, shuffled": 10
+  },
+  "Long-term debt / total assets": {
+   "Impurity importance (forest)": 0.026886,
+   "Fall in AUC when shuffled (boosting)": -6.3e-05,
+   "Rank, impurity": 9,
+   "Rank, shuffled": 8
+  },
+  "EBITDA / total liabilities": {
+   "Impurity importance (forest)": 0.04932,
+   "Fall in AUC when shuffled (boosting)": 0.027401,
+   "Rank, impurity": 5,
+   "Rank, shuffled": 3
+  },
+  "Net income / total assets": {
+   "Impurity importance (forest)": 0.099763,
+   "Fall in AUC when shuffled (boosting)": 0.037171,
+   "Rank, impurity": 3,
+   "Rank, shuffled": 2
+  },
+  "Log assets minus log of the median firm": {
+   "Impurity importance (forest)": 0.035013,
+   "Fall in AUC when shuffled (boosting)": 0.003181,
+   "Rank, impurity": 8,
+   "Rank, shuffled": 6
+  },
+  "Random numbers (placebo)": {
+   "Impurity importance (forest)": 0.02309,
+   "Fall in AUC when shuffled (boosting)": -0.000193,
+   "Rank, impurity": 11,
+   "Rank, shuffled": 9
+  }
+ },
+ "scorecard_final": {
+  "Z-score (Altman 1968)": {
+   "AUC": 0.839169,
+   "Avg precision": 0.038189,
+   "Failures in riskiest 10%": 0.451923,
+   "Log-loss x1000": 49.948815,
+   "ECE (pp)": 0.536958,
+   "Mean PD %": 1.079933,
+   "Actual rate %": 0.967442
+  },
+  "Logit, 5 Altman ratios": {
+   "AUC": 0.909517,
+   "Avg precision": 0.116902,
+   "Failures in riskiest 10%": 0.663462,
+   "Log-loss x1000": 42.818061,
+   "ECE (pp)": 0.345734,
+   "Mean PD %": 1.10726,
+   "Actual rate %": 0.967442
+  },
+  "Logit, 5 ratios, log leverage": {
+   "AUC": 0.951419,
+   "Avg precision": 0.232025,
+   "Failures in riskiest 10%": 0.875,
+   "Log-loss x1000": 35.546639,
+   "ECE (pp)": 0.301724,
+   "Mean PD %": 1.093433,
+   "Actual rate %": 0.967442
+  },
+  "Logit, 10 ratios": {
+   "AUC": 0.951308,
+   "Avg precision": 0.230208,
+   "Failures in riskiest 10%": 0.884615,
+   "Log-loss x1000": 35.350699,
+   "ECE (pp)": 0.318061,
+   "Mean PD %": 1.074052,
+   "Actual rate %": 0.967442
+  },
+  "Random forest": {
+   "AUC": 0.947242,
+   "Avg precision": 0.294197,
+   "Failures in riskiest 10%": 0.855769,
+   "Log-loss x1000": 33.497821,
+   "ECE (pp)": 0.200497,
+   "Mean PD %": 1.038164,
+   "Actual rate %": 0.967442
+  },
+  "Gradient boosting": {
+   "AUC": 0.944257,
+   "Avg precision": 0.269686,
+   "Failures in riskiest 10%": 0.846154,
+   "Log-loss x1000": 34.776294,
+   "ECE (pp)": 0.220391,
+   "Mean PD %": 1.008497,
+   "Actual rate %": 0.967442
+  },
+  "Logit, market leverage only": {
+   "AUC": 0.911335,
+   "Avg precision": 0.200587,
+   "Failures in riskiest 10%": 0.769231,
+   "Log-loss x1000": 37.896376,
+   "ECE (pp)": 0.38637,
+   "Mean PD %": 0.925157,
+   "Actual rate %": 0.967442
+  },
+  "No model (same PD for all)": {
+   "AUC": 0.5,
+   "Avg precision": 0.009674,
+   "Failures in riskiest 10%": 0.1,
+   "Log-loss x1000": 54.520979,
+   "ECE (pp)": 0.314716,
+   "Mean PD %": 0.940002,
+   "Actual rate %": 0.967442
+  }
+ },
+ "final_years": "2015-2018",
+ "final_failures": 104,
+ "final_firm_years": 10750,
+ "grades_final_logit": {
+  "A: below 0.25%": {
+   "Firms": 5044,
+   "Predicted PD %": 0.10789,
+   "Failures": 0,
+   "Actual failure rate %": 0.0
+  },
+  "B: 0.25% to 0.5%": {
+   "Firms": 2078,
+   "Predicted PD %": 0.359514,
+   "Failures": 3,
+   "Actual failure rate %": 0.14437
+  },
+  "C: 0.5% to 1%": {
+   "Firms": 1736,
+   "Predicted PD %": 0.707428,
+   "Failures": 3,
+   "Actual failure rate %": 0.172811
+  },
+  "D: 1% to 3%": {
+   "Firms": 1215,
+   "Predicted PD %": 1.648319,
+   "Failures": 18,
+   "Actual failure rate %": 1.481481
+  },
+  "E: 3% to 6.25%": {
+   "Firms": 333,
+   "Predicted PD %": 4.249615,
+   "Failures": 22,
+   "Actual failure rate %": 6.606607
+  },
+  "F: above 6.25%": {
+   "Firms": 344,
+   "Predicted PD %": 16.910507,
+   "Failures": 58,
+   "Actual failure rate %": 16.860465
+  }
+ },
+ "grades_final_boosting": {
+  "A: below 0.25%": {
+   "Firms": 5448,
+   "Predicted PD %": 0.1192,
+   "Failures": 1,
+   "Actual failure rate %": 0.018355
+  },
+  "B: 0.25% to 0.5%": {
+   "Firms": 2183,
+   "Predicted PD %": 0.348631,
+   "Failures": 4,
+   "Actual failure rate %": 0.183234
+  },
+  "C: 0.5% to 1%": {
+   "Firms": 1418,
+   "Predicted PD %": 0.707505,
+   "Failures": 6,
+   "Actual failure rate %": 0.423131
+  },
+  "D: 1% to 3%": {
+   "Firms": 1077,
+   "Predicted PD %": 1.633616,
+   "Failures": 18,
+   "Actual failure rate %": 1.671309
+  },
+  "E: 3% to 6.25%": {
+   "Firms": 294,
+   "Predicted PD %": 4.352039,
+   "Failures": 17,
+   "Actual failure rate %": 5.782313
+  },
+  "F: above 6.25%": {
+   "Firms": 330,
+   "Predicted PD %": 16.329494,
+   "Failures": 58,
+   "Actual failure rate %": 17.575758
+  }
+ },
+ "gaps_final": {
+  "AUC: 5-ratio logit minus Z-score": {
+   "estimate": 0.112251,
+   "low": 0.087258,
+   "high": 0.138388
+  },
+  "AUC: boosting minus Z-score": {
+   "estimate": 0.105089,
+   "low": 0.079233,
+   "high": 0.132636
+  },
+  "AUC: boosting minus 5-ratio logit": {
+   "estimate": -0.007162,
+   "low": -0.014508,
+   "high": -0.000692
+  },
+  "Capture: 5-ratio logit minus Z-score": {
+   "estimate": 0.423077,
+   "low": 0.310302,
+   "high": 0.535747
+  },
+  "Capture: boosting minus Z-score": {
+   "estimate": 0.394231,
+   "low": 0.269183,
+   "high": 0.505269
+  },
+  "Capture: boosting minus 5-ratio logit": {
+   "estimate": -0.028846,
+   "low": -0.091671,
+   "high": 0.021739
+  },
+  "Log-loss x1000: boosting minus 5-ratio logit": {
+   "estimate": -0.770346,
+   "low": -1.744181,
+   "high": 0.264791
+  }
+ },
+ "money_final": {
+  "Lend to everyone": {
+   "Approved %": 100.0,
+   "Failures avoided": 0.0,
+   "of": 104.0,
+   "Net return (bp)": 253.562791,
+   "Gain vs lend to everyone (bp)": 0.0,
+   "% of best possible gain": 0.0,
+   "Worst year (bp)": 235.028712
+  },
+  "Z-score, refuse below 1.81": {
+   "Approved %": 63.925581,
+   "Failures avoided": 91.0,
+   "of": 104.0,
+   "Net return (bp)": 185.972093,
+   "Gain vs lend to everyone (bp)": -67.590698,
+   "% of best possible gain": -155.25641,
+   "Worst year (bp)": 177.80968
+  },
+  "Z-score, translated to PD": {
+   "Approved %": 97.6,
+   "Failures avoided": 11.0,
+   "of": 104.0,
+   "Net return (bp)": 251.274419,
+   "Gain vs lend to everyone (bp)": -2.288372,
+   "% of best possible gain": -5.25641,
+   "Worst year (bp)": 232.567678
+  },
+  "Logit, 5 Altman ratios": {
+   "Approved %": 97.618605,
+   "Failures avoided": 31.0,
+   "of": 104.0,
+   "Net return (bp)": 260.260465,
+   "Gain vs lend to everyone (bp)": 6.697674,
+   "% of best possible gain": 15.384615,
+   "Worst year (bp)": 244.503692
+  },
+  "Logit, 5 ratios, log leverage": {
+   "Approved %": 96.8,
+   "Failures avoided": 58.0,
+   "of": 104.0,
+   "Net return (bp)": 269.860465,
+   "Gain vs lend to everyone (bp)": 16.297674,
+   "% of best possible gain": 37.435897,
+   "Worst year (bp)": 254.224774
+  },
+  "Logit, 10 ratios": {
+   "Approved %": 96.809302,
+   "Failures avoided": 60.0,
+   "of": 104.0,
+   "Net return (bp)": 270.781395,
+   "Gain vs lend to everyone (bp)": 17.218605,
+   "% of best possible gain": 39.551282,
+   "Worst year (bp)": 258.654635
+  },
+  "Random forest": {
+   "Approved %": 95.47907,
+   "Failures avoided": 73.0,
+   "of": 104.0,
+   "Net return (bp)": 272.595349,
+   "Gain vs lend to everyone (bp)": 19.032558,
+   "% of best possible gain": 43.717949,
+   "Worst year (bp)": 259.269893
+  },
+  "Gradient boosting": {
+   "Approved %": 96.930233,
+   "Failures avoided": 58.0,
+   "of": 104.0,
+   "Net return (bp)": 270.251163,
+   "Gain vs lend to everyone (bp)": 16.688372,
+   "% of best possible gain": 38.333333,
+   "Worst year (bp)": 251.517637
+  },
+  "Logit, market leverage only": {
+   "Approved %": 97.506977,
+   "Failures avoided": 51.0,
+   "of": 104.0,
+   "Net return (bp)": 268.855814,
+   "Gain vs lend to everyone (bp)": 15.293023,
+   "% of best possible gain": 35.128205,
+   "Worst year (bp)": 249.302707
+  },
+  "Perfect foresight": {
+   "Approved %": 99.032558,
+   "Failures avoided": 104.0,
+   "of": 104.0,
+   "Net return (bp)": 297.097674,
+   "Gain vs lend to everyone (bp)": 43.534884,
+   "% of best possible gain": 100.0,
+   "Worst year (bp)": 295.939295
+  }
+ },
+ "money_gaps_final": {
+  "5-ratio logit minus lend to everyone": {
+   "estimate": 16.297674,
+   "low": 10.573116,
+   "high": 21.865788
+  },
+  "5-ratio logit minus Z-score turned into a PD": {
+   "estimate": 18.586047,
+   "low": 12.842723,
+   "high": 24.21881
+  },
+  "5-ratio logit minus Z-score rule (1.81)": {
+   "estimate": 83.888372,
+   "low": 77.211074,
+   "high": 90.696863
+  },
+  "Forest minus lend to everyone": {
+   "estimate": 19.032558,
+   "low": 12.455393,
+   "high": 25.419088
+  },
+  "Forest minus Z-score turned into a PD": {
+   "estimate": 21.32093,
+   "low": 14.601729,
+   "high": 27.660403
+  },
+  "Forest minus Z-score rule (1.81)": {
+   "estimate": 86.623256,
+   "low": 80.457257,
+   "high": 92.549177
+  },
+  "Boosting minus lend to everyone": {
+   "estimate": 16.688372,
+   "low": 10.882849,
+   "high": 23.04047
+  },
+  "Boosting minus Z-score turned into a PD": {
+   "estimate": 18.976744,
+   "low": 12.716139,
+   "high": 25.238689
+  },
+  "Boosting minus Z-score rule (1.81)": {
+   "estimate": 84.27907,
+   "low": 77.276667,
+   "high": 90.960714
+  }
+ },
+ "complexity_final": {
+  "AUC: five ratios minus one ratio": {
+   "estimate": 0.040084,
+   "low": 0.01679,
+   "high": 0.067668
+  },
+  "Failures in riskiest 10%: five ratios minus one ratio": {
+   "estimate": 0.105769,
+   "low": 0.038452,
+   "high": 0.168581
+  },
+  "Log-loss x1000: five ratios minus one ratio": {
+   "estimate": -2.349736,
+   "low": -4.392715,
+   "high": -0.577352
+  },
+  "Profit (bp): five ratios minus one ratio": {
+   "estimate": 1.004651,
+   "low": -1.804674,
+   "high": 3.756415
+  },
+  "AUC: forest minus 5-ratio logit": {
+   "estimate": -0.004177,
+   "low": -0.019445,
+   "high": 0.008919
+  },
+  "Failures in riskiest 10%: forest minus 5-ratio logit": {
+   "estimate": -0.019231,
+   "low": -0.08792,
+   "high": 0.033933
+  },
+  "Log-loss x1000: forest minus 5-ratio logit": {
+   "estimate": -2.048818,
+   "low": -3.387942,
+   "high": -0.698209
+  },
+  "Profit (bp): forest minus 5-ratio logit": {
+   "estimate": 2.734884,
+   "low": -0.621712,
+   "high": 6.391713
+  },
+  "AUC: boosting minus 5-ratio logit": {
+   "estimate": -0.007162,
+   "low": -0.014508,
+   "high": -0.000692
+  },
+  "Failures in riskiest 10%: boosting minus 5-ratio logit": {
+   "estimate": -0.028846,
+   "low": -0.091671,
+   "high": 0.021739
+  },
+  "Log-loss x1000: boosting minus 5-ratio logit": {
+   "estimate": -0.770346,
+   "low": -1.744181,
+   "high": 0.264791
+  },
+  "Profit (bp): boosting minus 5-ratio logit": {
+   "estimate": 0.390698,
+   "low": -2.832377,
+   "high": 3.198854
+  }
+ },
+ "best_z_cutoff_validation": {
+  "best gain (bp)": 0.3741920852704387,
+  "firms refused": 21
+ },
+ "best_z_cutoff_final": {
+  "best gain (bp)": 0.0,
+  "firms refused": 0
+ },
+ "altman_versions_final": {
+  "Z-score of 1968, refuse below 1.81": {
+   "AUC": 0.839169,
+   "Failures in riskiest 10%": 0.451923,
+   "Refused %": 36.074419,
+   "Failures avoided": 91.0,
+   "Gain vs lend to everyone (bp)": -67.590698,
+   "Best gain in hindsight (bp)": 0.0
+  },
+  "Later formula, refuse below 1.10": {
+   "AUC": 0.823274,
+   "Failures in riskiest 10%": 0.403846,
+   "Refused %": 35.004651,
+   "Failures avoided": 91.0,
+   "Gain vs lend to everyone (bp)": -64.381395,
+   "Best gain in hindsight (bp)": 0.0
+  }
+ },
+ "altman_versions_validation": {
+  "Z-score of 1968, refuse below 1.81": {
+   "AUC": 0.868187,
+   "Failures in riskiest 10%": 0.540541,
+   "Refused %": 30.978569,
+   "Failures avoided": 67.0,
+   "Gain vs lend to everyone (bp)": -56.468987,
+   "Best gain in hindsight (bp)": 0.374192
+  },
+  "Later formula, refuse below 1.10": {
+   "AUC": 0.860214,
+   "Failures in riskiest 10%": 0.445946,
+   "Refused %": 30.388933,
+   "Failures avoided": 68.0,
+   "Gain vs lend to everyone (bp)": -54.1558,
+   "Best gain in hindsight (bp)": 0.816419
+  }
+ },
+ "waves_final": {
+  "5-ratio logit minus lend to everyone": {
+   "estimate": 16.297674,
+   "low": 8.044823,
+   "high": 27.39836
+  },
+  "Boosting minus lend to everyone": {
+   "estimate": 16.688372,
+   "low": 8.482907,
+   "high": 27.954604
+  },
+  "oil_gas_failures": 27,
+  "oil_gas_2015": 12
+ },
+ "hidden_failures_final": {
+  "0% of them failed": {
+   "Failure rate %": 0.854187,
+   "Z-score, refuse below 1.81": -70.63282,
+   "Logit, 5 ratios, log leverage": 15.447546,
+   "Random forest": 17.504812
+  },
+  "10% of them failed": {
+   "Failure rate %": 1.615736,
+   "Z-score, refuse below 1.81": -53.30847,
+   "Logit, 5 ratios, log leverage": 18.103946,
+   "Random forest": 20.565448
+  },
+  "25% of them failed": {
+   "Failure rate %": 2.758061,
+   "Z-score, refuse below 1.81": -27.321944,
+   "Logit, 5 ratios, log leverage": 22.088547,
+   "Random forest": 25.1564
+  },
+  "50% of them failed": {
+   "Failure rate %": 4.661935,
+   "Z-score, refuse below 1.81": 15.988932,
+   "Logit, 5 ratios, log leverage": 28.729548,
+   "Random forest": 32.807988
+  }
+ },
+ "firms_that_leave_final": 633,
+ "share_sample_firms_exit_without_failure": 0.5229693212525831,
+ "equal_approval_final": {
+  "Z-score (Altman 1968) @ 95%": {
+   "Failures in the loan book": 81.0,
+   "Default rate of the book %": 0.793262
+  },
+  "Z-score (Altman 1968) @ 90%": {
+   "Failures in the loan book": 57.0,
+   "Default rate of the book %": 0.589269
+  },
+  "Z-score (Altman 1968) @ 80%": {
+   "Failures in the loan book": 22.0,
+   "Default rate of the book %": 0.255873
+  },
+  "Z-score (Altman 1968) @ 70%": {
+   "Failures in the loan book": 16.0,
+   "Default rate of the book %": 0.212653
+  },
+  "Logit, 5 ratios, log leverage @ 95%": {
+   "Failures in the loan book": 32.0,
+   "Default rate of the book %": 0.313388
+  },
+  "Logit, 5 ratios, log leverage @ 90%": {
+   "Failures in the loan book": 13.0,
+   "Default rate of the book %": 0.134395
+  },
+  "Logit, 5 ratios, log leverage @ 80%": {
+   "Failures in the loan book": 6.0,
+   "Default rate of the book %": 0.069784
+  },
+  "Logit, 5 ratios, log leverage @ 70%": {
+   "Failures in the loan book": 5.0,
+   "Default rate of the book %": 0.066454
+  },
+  "Gradient boosting @ 95%": {
+   "Failures in the loan book": 33.0,
+   "Default rate of the book %": 0.323181
+  },
+  "Gradient boosting @ 90%": {
+   "Failures in the loan book": 16.0,
+   "Default rate of the book %": 0.165409
+  },
+  "Gradient boosting @ 80%": {
+   "Failures in the loan book": 8.0,
+   "Default rate of the book %": 0.093045
+  },
+  "Gradient boosting @ 70%": {
+   "Failures in the loan book": 5.0,
+   "Default rate of the book %": 0.066454
+  }
+ },
+ "sensitivity_logit_vs_everyone": {
+  "40%": {
+   "1%": 25.87907,
+   "2%": 16.725581,
+   "3%": 14.148837,
+   "4%": 11.125581,
+   "5%": 9.395349
+  },
+  "45%": {
+   "1%": 29.590698,
+   "2%": 20.139535,
+   "3%": 16.297674,
+   "4%": 15.702326,
+   "5%": 10.232558
+  },
+  "60%": {
+   "1%": 41.246512,
+   "2%": 33.860465,
+   "3%": 25.088372,
+   "4%": 21.730233,
+   "5%": 21.44186
+  },
+  "75%": {
+   "1%": 52.288372,
+   "2%": 46.55814,
+   "3%": 36.64186,
+   "4%": 30.632558,
+   "5%": 27.162791
+  }
+ },
+ "sensitivity_logit_vs_z_rule": {
+  "40%": {
+   "1%": 27.246512,
+   "2%": 53.32093,
+   "3%": 85.972093,
+   "4%": 118.176744,
+   "5%": 151.674419
+  },
+  "45%": {
+   "1%": 26.725581,
+   "2%": 52.502326,
+   "3%": 83.888372,
+   "4%": 118.52093,
+   "5%": 148.27907
+  },
+  "60%": {
+   "1%": 25.683721,
+   "2%": 53.525581,
+   "3%": 79.981395,
+   "4%": 111.851163,
+   "5%": 146.790698
+  },
+  "75%": {
+   "1%": 24.027907,
+   "2%": 53.525581,
+   "3%": 78.837209,
+   "4%": 108.055814,
+   "5%": 139.813953
+  }
+ },
+ "sensitivity_boosting_vs_everyone": {
+  "40%": {
+   "1%": 23.75814,
+   "2%": 18.437209,
+   "3%": 14.083721,
+   "4%": 12.613953,
+   "5%": 12.0
+  },
+  "45%": {
+   "1%": 27.581395,
+   "2%": 21.897674,
+   "3%": 16.688372,
+   "4%": 14.437209,
+   "5%": 13.255814
+  },
+  "60%": {
+   "1%": 38.855814,
+   "2%": 32.297674,
+   "3%": 27.655814,
+   "4%": 22.251163,
+   "5%": 20.883721
+  },
+  "75%": {
+   "1%": 52.130233,
+   "2%": 43.823256,
+   "3%": 38.093023,
+   "4%": 32.586047,
+   "5%": 27.813953
+  }
+ },
+ "sensitivity_boosting_vs_z_rule": {
+  "40%": {
+   "1%": 25.125581,
+   "2%": 55.032558,
+   "3%": 85.906977,
+   "4%": 119.665116,
+   "5%": 154.27907
+  },
+  "45%": {
+   "1%": 24.716279,
+   "2%": 54.260465,
+   "3%": 84.27907,
+   "4%": 117.255814,
+   "5%": 151.302326
+  },
+  "60%": {
+   "1%": 23.293023,
+   "2%": 51.962791,
+   "3%": 82.548837,
+   "4%": 112.372093,
+   "5%": 146.232558
+  },
+  "75%": {
+   "1%": 23.869767,
+   "2%": 50.790698,
+   "3%": 80.288372,
+   "4%": 110.009302,
+   "5%": 140.465116
+  }
+ },
+ "two_lenders_final": {
+  "Logit vs Z-score | Logit, 5 ratios, log leverage": {
+   "Market share %": 82.651163,
+   "Failures financed": 12.0,
+   "Average margin (bp)": 44.84168,
+   "Return on loans (bp)": 38.635344,
+   "Profit (bp of market)": 31.932561
+  },
+  "Logit vs Z-score | Z-score (Altman 1968)": {
+   "Market share %": 15.823256,
+   "Failures financed": 75.0,
+   "Average margin (bp)": 75.877557,
+   "Return on loans (bp)": -126.486702,
+   "Profit (bp of market)": -20.014314
+  },
+  "Logit vs Z-score, flexible curve | Logit, 5 ratios, log leverage": {
+   "Market share %": 76.95814,
+   "Failures financed": 17.0,
+   "Average margin (bp)": 47.340906,
+   "Return on loans (bp)": 37.852825,
+   "Profit (bp of market)": 29.13083
+  },
+  "Logit vs Z-score, flexible curve | Z-score, flexible curve": {
+   "Market share %": 21.44186,
+   "Failures financed": 65.0,
+   "Average margin (bp)": 70.70084,
+   "Return on loans (bp)": -60.52621,
+   "Profit (bp of market)": -12.977945
+  },
+  "Forest vs logit | Random forest": {
+   "Market share %": 55.162791,
+   "Failures financed": 16.0,
+   "Average margin (bp)": 44.346666,
+   "Return on loans (bp)": 31.936227,
+   "Profit (bp of market)": 17.616914
+  },
+  "Forest vs logit | Logit, 5 ratios, log leverage": {
+   "Market share %": 40.837209,
+   "Failures financed": 20.0,
+   "Average margin (bp)": 47.640085,
+   "Return on loans (bp)": 26.54248,
+   "Profit (bp of market)": 10.839208
+  },
+  "Boosting vs logit | Gradient boosting": {
+   "Market share %": 56.604651,
+   "Failures financed": 28.0,
+   "Average margin (bp)": 47.56891,
+   "Return on loans (bp)": 26.369471,
+   "Profit (bp of market)": 14.926347
+  },
+  "Boosting vs logit | Logit, 5 ratios, log leverage": {
+   "Market share %": 39.413953,
+   "Failures financed": 9.0,
+   "Average margin (bp)": 46.84576,
+   "Return on loans (bp)": 37.016986,
+   "Profit (bp of market)": 14.589858
+  },
+  "Logit vs one ratio | Logit, 5 ratios, log leverage": {
+   "Market share %": 74.269767,
+   "Failures financed": 16.0,
+   "Average margin (bp)": 49.610876,
+   "Return on loans (bp)": 40.3463,
+   "Profit (bp of market)": 29.965103
+  },
+  "Logit vs one ratio | Logit, market leverage only": {
+   "Market share %": 22.427907,
+   "Failures financed": 26.0,
+   "Average margin (bp)": 52.069887,
+   "Return on loans (bp)": 2.49769,
+   "Profit (bp of market)": 0.56018
+  },
+  "Boosting vs Z-score | Gradient boosting": {
+   "Market share %": 82.539535,
+   "Failures financed": 17.0,
+   "Average margin (bp)": 44.263414,
+   "Return on loans (bp)": 35.494268,
+   "Profit (bp of market)": 29.296804
+  },
+  "Boosting vs Z-score | Z-score (Altman 1968)": {
+   "Market share %": 16.139535,
+   "Failures financed": 70.0,
+   "Average margin (bp)": 69.61216,
+   "Return on loans (bp)": -115.589028,
+   "Profit (bp of market)": -18.655531
+  }
+ },
+ "yearly_returns_all": {
+  "2006": {
+   "Lend to everyone": 242.904564,
+   "Z-score, refuse below 1.81": 193.941909,
+   "Logit, 5 ratios, log leverage": 247.966805,
+   "Gradient boosting": 253.692946,
+   "Failure rate %": 1.189488
+  },
+  "2007": {
+   "Lend to everyone": 232.260796,
+   "Z-score, refuse below 1.81": 197.290432,
+   "Logit, 5 ratios, log leverage": 248.094835,
+   "Gradient boosting": 248.179509,
+   "Failure rate %": 1.411233
+  },
+  "2008": {
+   "Lend to everyone": 230.496454,
+   "Z-score, refuse below 1.81": 182.535461,
+   "Logit, 5 ratios, log leverage": 258.510638,
+   "Gradient boosting": 253.634752,
+   "Failure rate %": 1.447991
+  },
+  "2009": {
+   "Lend to everyone": 270.461538,
+   "Z-score, refuse below 1.81": 193.476923,
+   "Logit, 5 ratios, log leverage": 276.184615,
+   "Gradient boosting": 275.169231,
+   "Failure rate %": 0.615385
+  },
+  "2010": {
+   "Lend to everyone": 264.784689,
+   "Z-score, refuse below 1.81": 208.803828,
+   "Logit, 5 ratios, log leverage": 268.516746,
+   "Gradient boosting": 269.856459,
+   "Failure rate %": 0.733652
+  },
+  "2011": {
+   "Lend to everyone": 263.443709,
+   "Z-score, refuse below 1.81": 202.350993,
+   "Logit, 5 ratios, log leverage": 272.086093,
+   "Gradient boosting": 276.258278,
+   "Failure rate %": 0.761589
+  },
+  "2012": {
+   "Lend to everyone": 264.032698,
+   "Z-score, refuse below 1.81": 201.805177,
+   "Logit, 5 ratios, log leverage": 283.957766,
+   "Gradient boosting": 281.607629,
+   "Failure rate %": 0.749319
+  },
+  "2013": {
+   "Lend to everyone": 260.53443,
+   "Z-score, refuse below 1.81": 205.960946,
+   "Logit, 5 ratios, log leverage": 264.439877,
+   "Gradient boosting": 271.942446,
+   "Failure rate %": 0.822199
+  },
+  "2014": {
+   "Lend to everyone": 254.65587,
+   "Z-score, refuse below 1.81": 202.024291,
+   "Logit, 5 ratios, log leverage": 266.902834,
+   "Gradient boosting": 265.587045,
+   "Failure rate %": 0.944669
+  },
+  "2015": {
+   "Lend to everyone": 249.878176,
+   "Z-score, refuse below 1.81": 185.241907,
+   "Logit, 5 ratios, log leverage": 274.312565,
+   "Gradient boosting": 274.730247,
+   "Failure rate %": 1.044205
+  },
+  "2016": {
+   "Lend to everyone": 260.187523,
+   "Z-score, refuse below 1.81": 185.106383,
+   "Logit, 5 ratios, log leverage": 276.307248,
+   "Gradient boosting": 276.307248,
+   "Failure rate %": 0.829427
+  },
+  "2017": {
+   "Lend to everyone": 267.591898,
+   "Z-score, refuse below 1.81": 195.123781,
+   "Logit, 5 ratios, log leverage": 272.655664,
+   "Gradient boosting": 276.256564,
+   "Failure rate %": 0.675169
+  },
+  "2018": {
+   "Lend to everyone": 235.028712,
+   "Z-score, refuse below 1.81": 177.80968,
+   "Logit, 5 ratios, log leverage": 254.224774,
+   "Gradient boosting": 251.517637,
+   "Failure rate %": 1.353568
+  }
+ },
+ "yearly_summary_all": {
+  "Lend to everyone": {
+   "Mean return (bp)": 253.558543,
+   "St. dev. (bp)": 14.040918,
+   "Worst year (bp)": 230.496454,
+   "Worst year is": 2008
+  },
+  "Z-score, refuse below 1.81": {
+   "Mean return (bp)": 194.728593,
+   "St. dev. (bp)": 9.626765,
+   "Worst year (bp)": 177.80968,
+   "Worst year is": 2018
+  },
+  "Logit, 5 ratios, log leverage": {
+   "Mean return (bp)": 266.473882,
+   "St. dev. (bp)": 11.291905,
+   "Worst year (bp)": 247.966805,
+   "Worst year is": 2006
+  },
+  "Gradient boosting": {
+   "Mean return (bp)": 267.287692,
+   "St. dev. (bp)": 11.478349,
+   "Worst year (bp)": 248.179509,
+   "Worst year is": 2007
+  }
+ },
+ "market_cycle_all": {
+  "2006": {
+   "Median market value / liabilities": 2.862991,
+   "Mean PD %, 5-ratio logit": 0.70619,
+   "Mean PD %, boosting": 0.684421,
+   "Actual failure rate %": 1.189488
+  },
+  "2007": {
+   "Median market value / liabilities": 2.525879,
+   "Mean PD %, 5-ratio logit": 1.031058,
+   "Mean PD %, boosting": 0.997124,
+   "Actual failure rate %": 1.411233
+  },
+  "2008": {
+   "Median market value / liabilities": 1.325853,
+   "Mean PD %, 5-ratio logit": 2.24028,
+   "Mean PD %, boosting": 2.234717,
+   "Actual failure rate %": 1.447991
+  },
+  "2009": {
+   "Median market value / liabilities": 2.045556,
+   "Mean PD %, 5-ratio logit": 1.163996,
+   "Mean PD %, boosting": 1.106741,
+   "Actual failure rate %": 0.615385
+  },
+  "2010": {
+   "Median market value / liabilities": 2.393564,
+   "Mean PD %, 5-ratio logit": 0.745149,
+   "Mean PD %, boosting": 0.685068,
+   "Actual failure rate %": 0.733652
+  },
+  "2011": {
+   "Median market value / liabilities": 1.985089,
+   "Mean PD %, 5-ratio logit": 0.949985,
+   "Mean PD %, boosting": 0.804873,
+   "Actual failure rate %": 0.761589
+  },
+  "2012": {
+   "Median market value / liabilities": 2.08049,
+   "Mean PD %, 5-ratio logit": 1.008387,
+   "Mean PD %, boosting": 0.970957,
+   "Actual failure rate %": 0.749319
+  },
+  "2013": {
+   "Median market value / liabilities": 2.729799,
+   "Mean PD %, 5-ratio logit": 0.743647,
+   "Mean PD %, boosting": 0.650249,
+   "Actual failure rate %": 0.822199
+  },
+  "2014": {
+   "Median market value / liabilities": 2.517235,
+   "Mean PD %, 5-ratio logit": 0.807787,
+   "Mean PD %, boosting": 0.748359,
+   "Actual failure rate %": 0.944669
+  },
+  "2015": {
+   "Median market value / liabilities": 2.196443,
+   "Mean PD %, 5-ratio logit": 1.383842,
+   "Mean PD %, boosting": 1.217193,
+   "Actual failure rate %": 1.044205
+  },
+  "2016": {
+   "Median market value / liabilities": 2.246173,
+   "Mean PD %, 5-ratio logit": 0.943169,
+   "Mean PD %, boosting": 0.929933,
+   "Actual failure rate %": 0.829427
+  },
+  "2017": {
+   "Median market value / liabilities": 2.379921,
+   "Mean PD %, 5-ratio logit": 0.963024,
+   "Mean PD %, boosting": 0.889139,
+   "Actual failure rate %": 0.675169
+  },
+  "2018": {
+   "Median market value / liabilities": 2.042491,
+   "Mean PD %, 5-ratio logit": 1.064725,
+   "Mean PD %, boosting": 0.982445,
+   "Actual failure rate %": 1.353568
+  }
+ },
+ "risk_adjusted_90pct_all_years": {
+  "Z-score (Altman 1968)": {
+   "Mean return per loan (bp)": 272.193986,
+   "St. dev. over years (bp)": 12.107211,
+   "Mean / st. dev.": 22.481973,
+   "Worst year (bp)": 254.056518,
+   "Borrowers dropped next year %": 3.003665
+  },
+  "Logit, 5 ratios, log leverage": {
+   "Mean return per loan (bp)": 290.081101,
+   "St. dev. over years (bp)": 6.542843,
+   "Mean / st. dev.": 44.335638,
+   "Worst year (bp)": 276.391024,
+   "Borrowers dropped next year %": 4.804115
+  },
+  "Random forest": {
+   "Mean return per loan (bp)": 288.655131,
+   "St. dev. over years (bp)": 8.036069,
+   "Mean / st. dev.": 35.91994,
+   "Worst year (bp)": 270.48878,
+   "Borrowers dropped next year %": 5.061533
+  },
+  "Gradient boosting": {
+   "Mean return per loan (bp)": 289.642994,
+   "St. dev. over years (bp)": 6.47178,
+   "Mean / st. dev.": 44.754766,
+   "Worst year (bp)": 277.415307,
+   "Borrowers dropped next year %": 5.297777
+  }
+ },
+ "groups_all_years": {
+  "Manufacturing": {
+   "Firm-years": 20029.0,
+   "Failures": 161.0,
+   "Z-score (Altman 1968)": 0.843506,
+   "Logit, 5 ratios, log leverage": 0.924691,
+   "Gradient boosting": 0.924833
+  },
+  "Mining, oil and gas": {
+   "Firm-years": 2344.0,
+   "Failures": 75.0,
+   "Z-score (Altman 1968)": 0.866708,
+   "Logit, 5 ratios, log leverage": 0.908958,
+   "Gradient boosting": 0.906916
+  },
+  "Retail and wholesale": {
+   "Firm-years": 4556.0,
+   "Failures": 55.0,
+   "Z-score (Altman 1968)": 0.784666,
+   "Logit, 5 ratios, log leverage": 0.869681,
+   "Gradient boosting": 0.889942
+  },
+  "Services": {
+   "Firm-years": 8124.0,
+   "Failures": 43.0,
+   "Z-score (Altman 1968)": 0.835379,
+   "Logit, 5 ratios, log leverage": 0.943166,
+   "Gradient boosting": 0.934522
+  },
+  "Transport and utilities": {
+   "Firm-years": 3833.0,
+   "Failures": 50.0,
+   "Z-score (Altman 1968)": 0.837468,
+   "Logit, 5 ratios, log leverage": 0.928871,
+   "Gradient boosting": 0.940185
+  },
+  "Assets below $100m": {
+   "Firm-years": 10227.0,
+   "Failures": 122.0,
+   "Z-score (Altman 1968)": 0.765485,
+   "Logit, 5 ratios, log leverage": 0.877074,
+   "Gradient boosting": 0.874474
+  },
+  "Assets $100m to $1bn": {
+   "Firm-years": 14857.0,
+   "Failures": 163.0,
+   "Z-score (Altman 1968)": 0.854309,
+   "Logit, 5 ratios, log leverage": 0.930561,
+   "Gradient boosting": 0.931492
+  },
+  "Assets above $1bn": {
+   "Firm-years": 14432.0,
+   "Failures": 101.0,
+   "Z-score (Altman 1968)": 0.88741,
+   "Logit, 5 ratios, log leverage": 0.943787,
+   "Gradient boosting": 0.945842
+  }
+ },
+ "lag_interval_final": {
+  "Gain vs lend to everyone (bp), accounts one year older": {
+   "estimate": 4.214145,
+   "low": 0.862943,
+   "high": 8.003833
+  }
+ },
+ "lag_interval_periods": {
+  "2015-2018": {
+   "estimate": 4.214145,
+   "low": 0.862943,
+   "high": 8.003833
+  },
+  "2012-2014": {
+   "estimate": -0.699988,
+   "low": -2.370107,
+   "high": 1.445499
+  },
+  "2006-2018": {
+   "estimate": 1.077912,
+   "low": -0.478424,
+   "high": 2.613874
+  }
+ },
+ "robustness_final": {
+  "5-ratio logit, main design": {
+   "Firm-years": 10750,
+   "Failures": 104,
+   "AUC": 0.951419,
+   "Failures in riskiest 10%": 0.875,
+   "Mean PD %": 1.093433,
+   "Actual rate %": 0.967442,
+   "Gain vs lend to everyone (bp)": 16.297674
+  },
+  "Boosting, main design": {
+   "Firm-years": 10750,
+   "Failures": 104,
+   "AUC": 0.944257,
+   "Failures in riskiest 10%": 0.846154,
+   "Mean PD %": 1.008497,
+   "Actual rate %": 0.967442,
+   "Gain vs lend to everyone (bp)": 16.688372
+  },
+  "Boosting without monotonic constraints": {
+   "Firm-years": 10750,
+   "Failures": 104,
+   "AUC": 0.946339,
+   "Failures in riskiest 10%": 0.855769,
+   "Mean PD %": 1.012322,
+   "Actual rate %": 0.967442,
+   "Gain vs lend to everyone (bp)": 16.967442
+  },
+  "Boosting trained from 1999 instead of 2003": {
+   "Firm-years": 10750,
+   "Failures": 104,
+   "AUC": 0.947928,
+   "Failures in riskiest 10%": 0.826923,
+   "Mean PD %": 0.676993,
+   "Actual rate %": 0.967442,
+   "Gain vs lend to everyone (bp)": 15.962791
+  },
+  "Boosting on all firms, with finance and tiny firms": {
+   "Firm-years": 12282,
+   "Failures": 119,
+   "AUC": 0.914104,
+   "Failures in riskiest 10%": 0.764706,
+   "Mean PD %": 0.982783,
+   "Actual rate %": 0.968898,
+   "Gain vs lend to everyone (bp)": 14.362482
+  },
+  "Accounts one year older: boosting": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.887313,
+   "Failures in riskiest 10%": 0.64,
+   "Mean PD %": 1.01368,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": 4.950884
+  },
+  "Accounts one year older: 5-ratio logit": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.89615,
+   "Failures in riskiest 10%": 0.68,
+   "Mean PD %": 0.994572,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": 4.214145
+  },
+  "Accounts one year older: Z-score": {
+   "Firm-years": 10180,
+   "Failures": 100,
+   "AUC": 0.804714,
+   "Failures in riskiest 10%": 0.3,
+   "Mean PD %": 1.059146,
+   "Actual rate %": 0.982318,
+   "Gain vs lend to everyone (bp)": -4.626719
+  }
+ },
+ "error_profile_final": {
+  "Failed, in the model's riskiest 10%": {
+   "Firm-years": 91,
+   "Market value / liabilities": 0.096669,
+   "Liabilities / assets": 1.003618,
+   "EBIT / assets": -0.108629,
+   "Retained earnings / assets": -0.880141,
+   "Total assets ($m)": 664.014
+  },
+  "Failed, missed by the model": {
+   "Firm-years": 13,
+   "Market value / liabilities": 1.540175,
+   "Liabilities / assets": 0.562201,
+   "EBIT / assets": 0.011041,
+   "Retained earnings / assets": -0.144828,
+   "Total assets ($m)": 380.123
+  },
+  "Survived, but Z-score below 1.81": {
+   "Firm-years": 3787,
+   "Market value / liabilities": 0.98119,
+   "Liabilities / assets": 0.677013,
+   "EBIT / assets": -0.016475,
+   "Retained earnings / assets": -0.646801,
+   "Total assets ($m)": 339.937
+  },
+  "All firms": {
+   "Firm-years": 10750,
+   "Market value / liabilities": 2.23613,
+   "Liabilities / assets": 0.538024,
+   "EBIT / assets": 0.0525,
+   "Retained earnings / assets": 0.023508,
+   "Total assets ($m)": 672.14
+  }
+ },
+ "sector_refusals_all_years": {
+  "Manufacturing": {
+   "Firm-years": 20029.0,
+   "Failures": 161.0,
+   "Failure rate %": 0.803834,
+   "Refused by Z-score rule %": 27.495132,
+   "Refused by 5-ratio logit %": 2.571272
+  },
+  "Mining, oil and gas": {
+   "Firm-years": 2344.0,
+   "Failures": 75.0,
+   "Failure rate %": 3.199659,
+   "Refused by Z-score rule %": 54.778157,
+   "Refused by 5-ratio logit %": 6.313993
+  },
+  "Other": {
+   "Firm-years": 630.0,
+   "Failures": 2.0,
+   "Failure rate %": 0.31746,
+   "Refused by Z-score rule %": 24.603175,
+   "Refused by 5-ratio logit %": 3.015873
+  },
+  "Retail and wholesale": {
+   "Firm-years": 4556.0,
+   "Failures": 55.0,
+   "Failure rate %": 1.207199,
+   "Refused by Z-score rule %": 13.213345,
+   "Refused by 5-ratio logit %": 3.5777
+  },
+  "Services": {
+   "Firm-years": 8124.0,
+   "Failures": 43.0,
+   "Failure rate %": 0.529296,
+   "Refused by Z-score rule %": 34.281142,
+   "Refused by 5-ratio logit %": 3.015756
+  },
+  "Transport and utilities": {
+   "Firm-years": 3833.0,
+   "Failures": 50.0,
+   "Failure rate %": 1.304461,
+   "Refused by Z-score rule %": 65.092617,
+   "Refused by 5-ratio logit %": 4.278633
+  },
+  "  of which power, gas and water (SIC 49)": {
+   "Firm-years": 1561.0,
+   "Failures": 11.0,
+   "Failure rate %": 0.704676,
+   "Refused by Z-score rule %": 81.294042,
+   "Refused by 5-ratio logit %": 1.345291
+  },
+  "All sectors": {
+   "Firm-years": 39516.0,
+   "Failures": 386.0,
+   "Failure rate %": 0.97682,
+   "Refused by Z-score rule %": 32.4628,
+   "Refused by 5-ratio logit %": 3.173398
+  }
+ },
+ "credit_memo": {
+  "Caught": {
+   "firm": "C_1216",
+   "year": 2015,
+   "PD": 0.7750471593457954,
+   "average": 0.008070231233727083,
+   "PD_logit": 0.7750471593457954,
+   "PD_boosting": 0.5641456074430306,
+   "z": -44.38980118055327,
+   "total_assets": 98.973,
+   "mve_tl": 0.03343601718146642,
+   "sector": "B",
+   "sic2": 13,
+   "refused": true,
+   "shapley_pp": {
+    "wc_ta": 8.724,
+    "re_ta": 1.474,
+    "ebit_ta": 31.167,
+    "log_mve_tl": 35.779,
+    "sales_ta": -0.446
+   },
+   "ratios": {
+    "wc_ta": -4.847,
+    "re_ta": -15.075,
+    "ebit_ta": -5.537,
+    "log_mve_tl": -3.398,
+    "sales_ta": 0.785
+   }
+  },
+  "Missed": {
+   "firm": "C_1668",
+   "year": 2016,
+   "PD": 0.004021044201349323,
+   "average": 0.008926513178546897,
+   "PD_logit": 0.004021044201349323,
+   "PD_boosting": 0.003981402245843681,
+   "z": 4.9192661071067025,
+   "total_assets": 11.43,
+   "mve_tl": 1.6314451158106749,
+   "sector": "D",
+   "sic2": 36,
+   "refused": false,
+   "shapley_pp": {
+    "wc_ta": -0.328,
+    "re_ta": -0.011,
+    "ebit_ta": 0.132,
+    "log_mve_tl": -0.341,
+    "sales_ta": 0.057
+   },
+   "ratios": {
+    "wc_ta": 0.561,
+    "re_ta": 1.421,
+    "ebit_ta": -0.133,
+    "log_mve_tl": 0.489,
+    "sales_ta": 1.718
+   }
+  }
+ },
+ "credit_memo_boosting": {
+  "Caught": {
+   "firm": "C_6016",
+   "year": 2015,
+   "PD": 0.6342518594101894,
+   "average": 0.010390577618633863,
+   "PD_logit": 0.6303929262777318,
+   "PD_boosting": 0.6342518594101894,
+   "z": -18.34672633904455,
+   "total_assets": 971.486,
+   "mve_tl": 0.09666896518489194,
+   "sector": "B",
+   "sic2": 13,
+   "refused": true,
+   "shapley_pp": {
+    "wc_ta": 10.799,
+    "re_ta": 2.589,
+    "ebit_ta": 7.64,
+    "log_mve_tl": 23.859,
+    "sales_ta": -1.319,
+    "tl_ta": 1.949,
+    "ltd_ta": 0.0,
+    "ebitda_tl": 3.622,
+    "ni_ta": 10.819,
+    "rel_size": 2.428
+   },
+   "ratios": {
+    "wc_ta": -3.665,
+    "re_ta": -3.596,
+    "ebit_ta": -3.026,
+    "log_mve_tl": -2.336,
+    "sales_ta": 1.015,
+    "tl_ta": 4.08,
+    "ltd_ta": 0.0,
+    "ebitda_tl": -0.64,
+    "ni_ta": -3.301,
+    "rel_size": 0.528
+   }
+  },
+  "Missed": {
+   "firm": "C_20",
+   "year": 2016,
+   "PD": 0.0024363776931920172,
+   "average": 0.010489718071250636,
+   "PD_logit": 0.004551503749552253,
+   "PD_boosting": 0.0024363776931920172,
+   "z": 6.887229397199764,
+   "total_assets": 246.872,
+   "mve_tl": 1.7501433654248637,
+   "sector": "F",
+   "sic2": 51,
+   "refused": false,
+   "shapley_pp": {
+    "wc_ta": -0.136,
+    "re_ta": -0.035,
+    "ebit_ta": -0.09,
+    "log_mve_tl": -0.341,
+    "sales_ta": 0.126,
+    "tl_ta": 0.006,
+    "ltd_ta": 0.0,
+    "ebitda_tl": -0.075,
+    "ni_ta": -0.312,
+    "rel_size": 0.053
+   },
+   "ratios": {
+    "wc_ta": 0.431,
+    "re_ta": 0.564,
+    "ebit_ta": 0.025,
+    "log_mve_tl": 0.56,
+    "sales_ta": 4.454,
+    "tl_ta": 0.387,
+    "ltd_ta": 0.0,
+    "ebitda_tl": 0.26,
+    "ni_ta": 0.01,
+    "rel_size": -0.921
+   }
+  }
+ },
+ "formula": {
+  "constant": -5.072094607018769,
+  "years": "2003-2018",
+  "ratios": {
+   "wc_ta": {
+    "Ratio": "Working capital / total assets",
+    "Coefficient": -1.124527,
+    "Average firm": 0.251612,
+    "Lowest value used": -0.490392,
+    "Highest value used": 0.866906
+   },
+   "re_ta": {
+    "Ratio": "Retained earnings / total assets",
+    "Coefficient": 0.015116,
+    "Average firm": -0.616089,
+    "Lowest value used": -12.637189,
+    "Highest value used": 1.006097
+   },
+   "ebit_ta": {
+    "Ratio": "EBIT / total assets",
+    "Coefficient": -2.892662,
+    "Average firm": 0.010624,
+    "Lowest value used": -0.947629,
+    "Highest value used": 0.359242
+   },
+   "log_mve_tl": {
+    "Ratio": "Log(market value / total liabilities)",
+    "Coefficient": -0.998758,
+    "Average firm": 0.841752,
+    "Lowest value used": -2.990664,
+    "Highest value used": 4.015733
+   },
+   "sales_ta": {
+    "Ratio": "Revenue / total assets",
+    "Coefficient": 0.162291,
+    "Average firm": 1.046994,
+    "Lowest value used": 0.008266,
+    "Highest value used": 4.028617
+   }
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scikit_learn": "1.9.1"
+ },
+ "test_set_opened": true,
+ "runtime_seconds": 548
+}

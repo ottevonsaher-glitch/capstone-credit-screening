@@ -1,0 +1,84 @@
+{
+  "sample": {
+    "first_training_year": 2003,
+    "min_total_assets_usd_m": 10,
+    "excluded_sectors": [
+      "H",
+      "J"
+    ]
+  },
+  "ratios": [
+    "wc_ta",
+    "re_ta",
+    "ebit_ta",
+    "log_mve_tl",
+    "sales_ta",
+    "tl_ta",
+    "ltd_ta",
+    "ebitda_tl",
+    "ni_ta",
+    "rel_size"
+  ],
+  "monotonic_direction": {
+    "wc_ta": -1,
+    "re_ta": -1,
+    "ebit_ta": -1,
+    "log_mve_tl": -1,
+    "sales_ta": 0,
+    "tl_ta": 1,
+    "ltd_ta": 1,
+    "ebitda_tl": -1,
+    "ni_ta": -1,
+    "rel_size": 0
+  },
+  "caps": "1st and 99th percentile of the training years",
+  "settings": {
+    "Logit, 5 Altman ratios": {
+      "C": 100
+    },
+    "Logit, 5 ratios, log leverage": {
+      "C": 100
+    },
+    "Logit, 10 ratios": {
+      "C": 0.1
+    },
+    "Random forest": {
+      "min_leaf": 60,
+      "max_features": 6
+    },
+    "Gradient boosting": {
+      "depth": 1,
+      "min_leaf": 200,
+      "trees": 200
+    },
+    "Gradient boosting, unconstrained": {
+      "depth": 1,
+      "min_leaf": 200,
+      "trees": 200
+    }
+  },
+  "selection_rule": "lowest pooled log-loss on forecast years 2006-2011",
+  "loan": {
+    "spread": 0.03,
+    "lgd": 0.45,
+    "break_even_pd": 0.0625
+  },
+  "rival_lender_test": {
+    "base_margin": 0.003,
+    "refused_by_each": 0.05,
+    "source": "Agarwal and Taffler (2008)"
+  },
+  "expectations": [
+    "Both trained models rank failures better than the Z-score (AUC, capture in the riskiest 10%).",
+    "Boosting earns more per applicant than lending to everyone and than the Z-score rule of 1.81.",
+    "Boosting and the five-ratio logit are close; the difference in money may not be significant."
+  ],
+  "test_years": [
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "bootstrap_draws": 1000,
+  "seed": 42
+}
