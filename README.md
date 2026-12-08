@@ -23,7 +23,7 @@ Once a year a lender decides which US listed firms get a one-year loan. Does a m
 
 ## How to run
 
-**In the browser (easiest).** Click the Colab button above, then `Runtime > Run all`. Nothing has to be installed or uploaded. The notebook downloads the data itself and takes about 8 to 12 minutes.
+**In the browser (easiest).** Click the Colab button above, then `Runtime > Run all`. Nothing has to be installed or uploaded. The notebook downloads the data itself and takes 10 to 30 minutes, about 25 in a free Colab session.
 
 **On your own computer** (Python 3.12 or newer). Download the repository with `Code > Download ZIP`, unpack it, open a terminal in the folder and run:
 
@@ -38,7 +38,7 @@ The last line of the notebook should read:
 CHECK LINE | test opened 2015-2018 | AUC 0.8392 0.9095 0.9514 0.9513 0.9472 0.9443 0.9113 | gain 16.30 bp | scikit-learn 1.9.1
 ```
 
-All random steps use the seed 42. I used Python 3.13.18, pandas 3.0.5, numpy 2.5.3 and scikit-learn 1.9.1. With other versions the tree models can change in the third decimal.
+All random steps use the seed 42. I used Python 3.13.18, pandas 3.0.5, numpy 2.5.3 and scikit-learn 1.9.1. With other versions the tree models can change slightly. The notebook was also run in Google Colab on 8 December 2026 (scikit-learn 1.6.1). The check line was the same, except for the AUC of the random forest (0.9475 instead of 0.9472).
 
 ## What is in this repository
 
